@@ -155,7 +155,7 @@
             <div class="max-w-4xl mx-auto text-center space-y-6">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-crimson-50 border border-crimson-200 text-crimson-700 text-xs sm:text-sm font-semibold">
                     <i data-lucide="droplet" class="w-4 h-4 fill-crimson-600"></i>
-                    <span>“သင်၏သွေးတစ်စက်သည် အသက်တစ်ချောင်းကို ကယ်တင်နိုင်သည်”</span>
+                    <span>ပုံမှန်သွေးလှူဒါန်းခြင်းဖြင့် လူနာ(၃)ဦးကို မတူညီသောသွေးအကူအညီ (၃)မျိုးပေးနိုင်တာသိပါသလား ?</span>
                 </div>
 
                 <h2 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 leading-[1.35] myanmar-text">
@@ -349,7 +349,7 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">အသက် (၁၈ - ၆၀ နှစ်) <span class="text-crimson-600">*</span></label>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">အသက် (၁၈ - ၅၅ နှစ်) <span class="text-crimson-600">*</span></label>
                             <input type="number" id="reg-age" min="18" max="60" required placeholder="ဥပမာ - ၂၅" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-crimson-600 focus:ring-2 focus:ring-crimson-600/15 focus:outline-none">
                         </div>
 
@@ -418,7 +418,7 @@
                         <label class="flex items-start gap-3 cursor-pointer">
                             <input type="checkbox" id="reg-weight-check" required class="mt-1 rounded text-crimson-600 focus:ring-crimson-600 w-4 h-4">
                             <span class="text-xs sm:text-sm text-slate-700 myanmar-text">
-                                ကျွန်ုပ်သည် ကိုယ်အလေးချိန် <strong>ပေါင် ၁၀၀ (၄၅ ကီလိုဂရမ်) အထက်</strong> ရှိပြီး ကျန်းမာရေးကောင်းမွန်သူ ဖြစ်ပါသည်။ အရေးပေါ်သွေးလိုအပ်ပါက သင်္ဃန်းကျွန်းမြို့နယ်ကြက်ခြေနီအသင်းခွဲ Admin အဖွဲ့မှ ဆက်သွယ်ရန် သဘောတူပါသည်။
+                                ကျွန်ုပ်သည် အသက် (၁၈) နှစ်မှ (၅၅) နှစ်အတွင်းရှိပြီး အမျိုးသား/အမျိုးသမီး ကိုယ်အလေးချိန် <strong>ပေါင် (၁၂၀) အထက်</strong> ရှိကာ သတ်မှတ်ကျန်းမာရေး စံသတ်မှတ်ချက်များနှင့် ကိုက်ညီသူ ဖြစ်ပါသည်။ အရေးပေါ်သွေးလိုအပ်ပါက သင်္ဃန်းကျွန်းမြို့နယ်ကြက်ခြေနီအသင်းခွဲ Admin အဖွဲ့မှ ဆက်သွယ်ရန် သဘောတူပါသည်။
                             </span>
                         </label>
                     </div>
@@ -438,30 +438,42 @@
                     </div>
                     <div>
                         <h3 class="text-lg sm:text-xl font-bold text-slate-900">သွေးလှူဒါန်းနိုင်ခြင်း ရှိ/မရှိ စစ်ဆေးရန်</h3>
-                        <p class="text-xs text-slate-500">အခြေခံစံသတ်မှတ်ချက် ၅ ချက်ကို စစ်ဆေးကြည့်ပါ</p>
+                        <p class="text-xs text-slate-500">စံသတ်မှတ်ချက် ၈ ချက်ကို စစ်ဆေးကြည့်ပါ</p>
                     </div>
                 </div>
 
-                <div class="mt-5 space-y-3" id="eligibility-checklist">
-                    <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
-                        <span class="text-xs sm:text-sm font-medium text-slate-800 pr-3">၁။ အသက် (၁၈) နှစ်မှ (၆၀) နှစ်အတွင်း ဖြစ်ပါသလား?</span>
-                        <input type="checkbox" checked onchange="evaluateEligibility()" class="elig-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-600">
+                <div class="mt-5 space-y-2.5" id="eligibility-checklist">
+                    <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                        <span class="text-xs sm:text-sm font-medium text-slate-800 pr-3 myanmar-text">၁။ သင်သည် အသက် (၁၈) နှစ်မှ (၅၅) နှစ်အတွင်းရှိသူ ဖြစ်ပါသလား?</span>
+                        <input type="checkbox" checked onchange="evaluateEligibility()" class="elig-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-600 shrink-0">
                     </label>
-                    <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
-                        <span class="text-xs sm:text-sm font-medium text-slate-800 pr-3">၂။ ကိုယ်အလေးချိန် ပေါင် (၁၀၀) / ၄၅ ကီလို အထက် ရှိပါသလား?</span>
-                        <input type="checkbox" checked onchange="evaluateEligibility()" class="elig-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-600">
+                    <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                        <span class="text-xs sm:text-sm font-medium text-slate-800 pr-3 myanmar-text">၂။ အမျိုးသားအတွက် ကိုယ်အလေးချိန် ပေါင် (၁၂၀) အထက် ရှိပါသလား?</span>
+                        <input type="checkbox" checked onchange="evaluateEligibility()" class="elig-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-600 shrink-0">
                     </label>
-                    <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
-                        <span class="text-xs sm:text-sm font-medium text-slate-800 pr-3">၃။ လွန်ခဲ့သော (၄) လ (ရက် ၁၂၀) အတွင်း သွေးမလှူဖူးပါသလား?</span>
-                        <input type="checkbox" checked onchange="evaluateEligibility()" class="elig-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-600">
+                    <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                        <span class="text-xs sm:text-sm font-medium text-slate-800 pr-3 myanmar-text">၃။ အမျိုးသမီးအတွက် ကိုယ်အလေးချိန် ပေါင် (၁၂၀) အထက် ရှိသူ ဖြစ်ပါသလား?</span>
+                        <input type="checkbox" checked onchange="evaluateEligibility()" class="elig-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-600 shrink-0">
                     </label>
-                    <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
-                        <span class="text-xs sm:text-sm font-medium text-slate-800 pr-3">၄။ လတ်တလော ဖျားနာခြင်း၊ ပဋိဇီဝဆေး သောက်နေရခြင်း မရှိပါသလား?</span>
-                        <input type="checkbox" checked onchange="evaluateEligibility()" class="elig-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-600">
+                    <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                        <span class="text-xs sm:text-sm font-medium text-slate-800 pr-3 myanmar-text">၄။ အိပ်ရေးဝအောင် အိပ်စက်ထားသူ ဖြစ်ပါသလား?</span>
+                        <input type="checkbox" checked onchange="evaluateEligibility()" class="elig-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-600 shrink-0">
                     </label>
-                    <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
-                        <span class="text-xs sm:text-sm font-medium text-slate-800 pr-3">၅။ လွန်ခဲ့သော (၆) လအတွင်း တက်တူးထိုးခြင်း၊ ခွဲစိတ်မှု မရှိပါသလား?</span>
-                        <input type="checkbox" checked onchange="evaluateEligibility()" class="elig-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-600">
+                    <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                        <span class="text-xs sm:text-sm font-medium text-slate-800 pr-3 myanmar-text">၅။ အရက်သေစာ သောက်စားထားခြင်း မရှိသူ ဖြစ်ပါသလား?</span>
+                        <input type="checkbox" checked onchange="evaluateEligibility()" class="elig-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-600 shrink-0">
+                    </label>
+                    <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                        <span class="text-xs sm:text-sm font-medium text-slate-800 pr-3 myanmar-text">၆။ လတ်တလော ရောဂါဝေဒနာ မရှိသူ ဖြစ်ပါသလား?</span>
+                        <input type="checkbox" checked onchange="evaluateEligibility()" class="elig-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-600 shrink-0">
+                    </label>
+                    <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                        <span class="text-xs sm:text-sm font-medium text-slate-800 pr-3 myanmar-text">၇။ လွန်ခဲ့သော (၆) လအတွင်း ဆေးမင်ကြောင်ထိုးခြင်း၊ အပ်စိုက်ခြင်း၊ နားဖောက်ခြင်း မရှိသူ ဖြစ်ပါသလား?</span>
+                        <input type="checkbox" checked onchange="evaluateEligibility()" class="elig-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-600 shrink-0">
+                    </label>
+                    <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                        <span class="text-xs sm:text-sm font-medium text-slate-800 pr-3 myanmar-text">၈။ ကိုယ်ဝန်ဆောင်ခြင်း၊ နို့တိုက်ခြင်း၊ လတ်တလော ဓမ္မတာလာခြင်းတို့ မရှိသူ ဖြစ်ပါသလား?</span>
+                        <input type="checkbox" checked onchange="evaluateEligibility()" class="elig-check w-5 h-5 rounded text-emerald-600 focus:ring-emerald-600 shrink-0">
                     </label>
                 </div>
 
@@ -470,7 +482,7 @@
                         <i data-lucide="badge-check" class="w-6 h-6 text-emerald-600 shrink-0 mt-0.5"></i>
                         <div>
                             <h4 class="font-bold text-sm">သင်သည် သွေးလှူဒါန်းရန် သင့်လျော်သူ ဖြစ်ပါသည်!</h4>
-                            <p class="text-xs text-emerald-800/90 mt-1 myanmar-text">အခြေခံစံသတ်မှတ်ချက် ၅ ချက်လုံးနှင့် ကိုက်ညီပါသည်။ ဘေးဘက်ရှိ ပုံစံတွင် စေတနာသွေးလှူရှင်အဖြစ် စာရင်းပေးသွင်းနိုင်ပါသည်။</p>
+                            <p class="text-xs text-emerald-800/90 mt-1 myanmar-text">စံသတ်မှတ်ချက် ၈ ချက်လုံးနှင့် ကိုက်ညီပါသည်။ ဘေးဘက်ရှိ ပုံစံတွင် စေတနာသွေးလှူရှင်အဖြစ် စာရင်းပေးသွင်းနိုင်ပါသည်။</p>
                         </div>
                     </div>
                 </div>
@@ -1452,7 +1464,8 @@
                 "• Website မှ အရေးပေါ်သွေးတောင်းခံရန် နှိပ်ထားပါသည်။",
                 "• Admin ဖုန်း: ၀၉၄၂၆၀၆၀၂၇၃",
                 "• Admin အဖွဲ့မှ လူနာရှင်နှင့် အမြန်ဆုံး ဆက်သွယ်ကူညီပေးပါရန်။"
-            ].join("\n");
+            ].join("
+");
 
             const result = await sendExternalNotification('EMERGENCY_REQUEST', { source: 'user_button' }, alertMsg);
             if (result.status === 'SENT') {
@@ -1660,7 +1673,7 @@
                         <i data-lucide="badge-check" class="w-6 h-6 text-emerald-600 shrink-0 mt-0.5"></i>
                         <div>
                             <h4 class="font-bold text-sm">သင်သည် သွေးလှူဒါန်းရန် သင့်လျော်သူ ဖြစ်ပါသည်!</h4>
-                            <p class="text-xs text-emerald-800/90 mt-1 myanmar-text">အခြေခံစံသတ်မှတ်ချက် ၅ ချက်လုံးနှင့် ကိုက်ညီပါသည်။ ဘေးဘက်ရှိ ပုံစံတွင် စေတနာသွေးလှူရှင်အဖြစ် စာရင်းပေးသွင်းနိုင်ပါသည်။</p>
+                            <p class="text-xs text-emerald-800/90 mt-1 myanmar-text">စံသတ်မှတ်ချက် ၈ ချက်လုံးနှင့် ကိုက်ညီပါသည်။ ဘေးဘက်ရှိ ပုံစံတွင် စေတနာသွေးလှူရှင်အဖြစ် စာရင်းပေးသွင်းနိုင်ပါသည်။</p>
                         </div>
                     </div>
                 `;
@@ -1828,7 +1841,8 @@
                 return [d.id, d.name, d.age, d.gender, d.blood, `"${d.phone}"`, d.ward, lastDate, daysText, statusText, countNum, datesText].join(",");
             });
 
-            const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+            const csvContent = "﻿" + [headers.join(","), ...rows].join("
+");
             const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
@@ -1873,7 +1887,8 @@
                 `• လှူပြီးရက်: ${typeof daysNum === 'number' ? daysNum + ' ရက်' : '-'}`,
                 `• လှူခဲ့သည့်ရက်စွဲများ: ${escapeTelegramPlainOrHtml(datesLine)}`,
                 `• နောက်ဆုံးလှူရက်: ${escapeTelegramPlainOrHtml(lastDateStr)}`
-            ].join("\n");
+            ].join("
+");
         }
 
         function formatEmergencyTelegramMessage(req) {
@@ -1887,7 +1902,8 @@
                 `• ဆက်သွယ်ရန်: ${escapeTelegramPlainOrHtml(req.phone)}`,
                 `• အရေးပေါ်အခြေအနေ: ${escapeTelegramPlainOrHtml(req.urgency)}`,
                 req.notes ? `• မှတ်ချက်: ${escapeTelegramPlainOrHtml(req.notes)}` : ""
-            ].filter(Boolean).join("\n");
+            ].filter(Boolean).join("
+");
         }
 
         function syncTelegramInputsToConfig() {
@@ -2053,7 +2069,8 @@
                 "━━━━━━━━━━━━━━━",
                 "• စေတနာသွေးလှူရှင်စနစ် Telegram Bot ချိတ်ဆက်မှု အောင်မြင်ပါသည်။",
                 "• သွေးလှူရှင်စာရင်းသွင်းခြင်းနှင့် အရေးပေါ်သွေးတောင်းခံချက်များ ဤ Group သို့ ဝင်ရောက်ပါမည်။"
-            ].join("\n");
+            ].join("
+");
 
             try {
                 await postToTelegramApi(token, chat, testText);
