@@ -86,7 +86,7 @@
                 <!-- Brand Logo -->
                 <a href="#" class="flex items-center gap-3 group">
                     <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-sm overflow-hidden group-hover:scale-105 transition-transform shrink-0">
-                        <img src="MRCS LOGO.jpg" alt="Myanmar Red Cross Society Logo" class="w-full h-full object-contain p-0.5">
+                        <img src="mrcs-logo-website.webp" alt="Myanmar Red Cross Society Logo" class="w-full h-full object-contain p-0.5">
                     </div>
                     <div>
                         <h1 class="text-sm sm:text-base lg:text-lg font-bold text-slate-900 leading-tight">
@@ -245,7 +245,8 @@
                         </div>
                         <div>
                             <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">ဆက်သွယ်ရန် ဖုန်းနံပါတ် <span class="text-crimson-600">*</span></label>
-                            <input type="tel" id="em-phone" required placeholder="09-xxxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-crimson-600 focus:outline-none">
+                            <input type="tel" id="em-phone" required inputmode="tel" pattern="^[0-9+\-\s()]{6,20}$" title="ကျေးဇူးပြု၍ အင်္ဂလိပ်ဂဏန်း (0-9) ဖြင့်သာ ဖုန်းနံပါတ် ရိုက်ထည့်ပါ (ဥပမာ - 09421188990 သို့မဟုတ် 09-421188990)" placeholder="09-xxxxxxxxx (English ဂဏန်းသာ)" oninput="enforceEnglishPhoneInput(this, 'em-phone-error')" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:border-crimson-600 focus:outline-none">
+                            <p id="em-phone-error" class="hidden mt-1 text-xs font-semibold text-crimson-600">အင်္ဂလိပ်ဂဏန်း (0-9) ဖြင့်သာ ရိုက်ထည့်ခွင့်ပြုပါသည် (မြန်မာဂဏန်း/စာသား မရပါ)။</p>
                         </div>
                     </div>
 
@@ -498,7 +499,7 @@
                 <div class="space-y-3">
                     <div class="flex items-center gap-3">
                         <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center overflow-hidden shrink-0">
-                            <img src="MRCS LOGO.jpg" alt="Myanmar Red Cross Society Logo" class="w-full h-full object-contain p-0.5">
+                            <img src="mrcs-logo-website.webp" alt="Myanmar Red Cross Society Logo" class="w-full h-full object-contain p-0.5">
                         </div>
                         <div>
                             <h4 class="font-bold text-white text-base">သင်္ဃန်းကျွန်းမြို့နယ်ကြက်ခြေနီအသင်းခွဲ</h4>
@@ -568,7 +569,7 @@
                 <div class="flex items-center justify-between border-b border-white/20 pb-3">
                     <div class="flex items-center gap-2">
                         <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center overflow-hidden shrink-0">
-                            <img src="MRCS LOGO.jpg" alt="Myanmar Red Cross Society Logo" class="w-full h-full object-contain p-0.5">
+                            <img src="mrcs-logo-website.webp" alt="Myanmar Red Cross Society Logo" class="w-full h-full object-contain p-0.5">
                         </div>
                         <div>
                             <p class="text-[11px] font-bold leading-tight">သင်္ဃန်းကျွန်းမြို့နယ်ကြက်ခြေနီအသင်းခွဲ</p>
@@ -921,9 +922,9 @@
             return String(value ?? '').replace(/[၀-၉]/g, ch => MYANMAR_TO_ENGLISH_DIGITS[ch] || '');
         }
 
-        function enforceEnglishPhoneInput(inputEl) {
+        function enforceEnglishPhoneInput(inputEl, errorId = 'reg-phone-error') {
             if (!inputEl) return;
-            const errEl = document.getElementById('reg-phone-error');
+            const errEl = document.getElementById(errorId);
             const converted = sanitizeEnglishPhoneRaw(inputEl.value);
             const hadNonEnglishDigitOrLetter = /[၀-၉A-Za-z]/.test(converted) || /[၀-၉]/.test(inputEl.value);
             const cleaned = converted.replace(/[^0-9+\-\s()]/g, '');
@@ -1380,6 +1381,21 @@
 
         async function handleEmergencySubmit(e) {
             e.preventDefault();
+            const emPhoneInput = document.getElementById('em-phone');
+            enforceEnglishPhoneInput(emPhoneInput, 'em-phone-error');
+            const phoneCheck = validateEnglishOnlyPhone(emPhoneInput ? emPhoneInput.value : '');
+            const emErrEl = document.getElementById('em-phone-error');
+            if (!phoneCheck.ok) {
+                if (emErrEl) {
+                    emErrEl.textContent = phoneCheck.message;
+                    emErrEl.classList.remove('hidden');
+                }
+                if (emPhoneInput) emPhoneInput.focus();
+                showToast(phoneCheck.message);
+                return;
+            }
+            if (emErrEl) emErrEl.classList.add('hidden');
+
             const newReq = {
                 id: "REQ-" + Math.floor(100 + Math.random() * 900),
                 patient: document.getElementById('em-patient').value.trim(),
@@ -1387,7 +1403,7 @@
                 units: document.getElementById('em-units').value,
                 hospital: document.getElementById('em-hospital').value.trim(),
                 ward: document.getElementById('em-ward').value,
-                phone: document.getElementById('em-phone').value.trim(),
+                phone: phoneCheck.value,
                 urgency: document.getElementById('em-urgency').value,
                 notes: document.getElementById('em-notes').value.trim(),
                 createdAt: "ယခုလေးတင်"
@@ -1406,6 +1422,8 @@
             summaryBox.classList.remove('hidden');
 
             e.target.reset();
+            const resetEmErr = document.getElementById('em-phone-error');
+            if (resetEmErr) resetEmErr.classList.add('hidden');
             document.getElementById('em-hospital').value = "သင်္ဃန်းကျွန်းစံပြဆေးရုံကြီး";
             showToast("အရေးပေါ်သွေးတောင်းခံချက်ကို Admin အဖွဲ့ထံ ပို့ပြီးပါပြီ။");
 
