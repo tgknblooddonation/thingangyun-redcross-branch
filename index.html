@@ -85,11 +85,8 @@
             <div class="flex justify-between items-center h-16 sm:h-20">
                 <!-- Brand Logo -->
                 <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-crimson-50 border border-crimson-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                        <svg viewBox="0 0 100 100" class="w-7 h-7 sm:w-8 sm:h-8">
-                            <rect x="38" y="15" width="24" height="70" rx="3" fill="#D32F2F"/>
-                            <rect x="15" y="38" width="70" height="24" rx="3" fill="#D32F2F"/>
-                        </svg>
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-sm overflow-hidden group-hover:scale-105 transition-transform shrink-0">
+                        <img src="MRCS LOGO.jpg" alt="Myanmar Red Cross Society Logo" class="w-full h-full object-contain p-0.5">
                     </div>
                     <div>
                         <h1 class="text-sm sm:text-base lg:text-lg font-bold text-slate-900 leading-tight">
@@ -342,8 +339,9 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">ဖုန်းနံပါတ် <span class="text-crimson-600">*</span></label>
-                            <input type="tel" id="reg-phone" required placeholder="09-xxxxxxxxx" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-crimson-600 focus:ring-2 focus:ring-crimson-600/15 focus:outline-none">
+                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">ဖုန်းနံပါတ် (English ဂဏန်းသာ) <span class="text-crimson-600">*</span></label>
+                            <input type="tel" id="reg-phone" required inputmode="tel" pattern="^[0-9+\-\s()]{6,20}$" title="ကျေးဇူးပြု၍ အင်္ဂလိပ်ဂဏန်း (0-9) ဖြင့်သာ ဖုန်းနံပါတ် ရိုက်ထည့်ပါ (ဥပမာ - 09421055812 သို့မဟုတ် 09-421055812)" placeholder="09421055812 (English ဂဏန်းသာ)" oninput="enforceEnglishPhoneInput(this)" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-mono focus:border-crimson-600 focus:ring-2 focus:ring-crimson-600/15 focus:outline-none">
+                            <p id="reg-phone-error" class="hidden mt-1 text-xs font-semibold text-crimson-600">အင်္ဂလိပ်ဂဏန်း (0-9) ဖြင့်သာ ရိုက်ထည့်ခွင့်ပြုပါသည် (မြန်မာဂဏန်း/စာသား မရပါ)။</p>
                         </div>
                     </div>
 
@@ -499,11 +497,8 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="space-y-3">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center">
-                            <svg viewBox="0 0 100 100" class="w-7 h-7">
-                                <rect x="38" y="15" width="24" height="70" rx="3" fill="#D32F2F"/>
-                                <rect x="15" y="38" width="70" height="24" rx="3" fill="#D32F2F"/>
-                            </svg>
+                        <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center overflow-hidden shrink-0">
+                            <img src="MRCS LOGO.jpg" alt="Myanmar Red Cross Society Logo" class="w-full h-full object-contain p-0.5">
                         </div>
                         <div>
                             <h4 class="font-bold text-white text-base">သင်္ဃန်းကျွန်းမြို့နယ်ကြက်ခြေနီအသင်းခွဲ</h4>
@@ -572,11 +567,8 @@
             <div id="digital-card-preview" class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-crimson-700 via-crimson-600 to-red-800 text-white p-5 text-left shadow-xl">
                 <div class="flex items-center justify-between border-b border-white/20 pb-3">
                     <div class="flex items-center gap-2">
-                        <div class="w-7 h-7 rounded-lg bg-white flex items-center justify-center">
-                            <svg viewBox="0 0 100 100" class="w-5 h-5">
-                                <rect x="38" y="15" width="24" height="70" rx="3" fill="#D32F2F"/>
-                                <rect x="15" y="38" width="70" height="24" rx="3" fill="#D32F2F"/>
-                            </svg>
+                        <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center overflow-hidden shrink-0">
+                            <img src="MRCS LOGO.jpg" alt="Myanmar Red Cross Society Logo" class="w-full h-full object-contain p-0.5">
                         </div>
                         <div>
                             <p class="text-[11px] font-bold leading-tight">သင်္ဃန်းကျွန်းမြို့နယ်ကြက်ခြေနီအသင်းခွဲ</p>
@@ -920,6 +912,48 @@
         let adminBloodFilter = "ALL";
         let activePreviewTab = 'DONOR';
 
+        const MYANMAR_TO_ENGLISH_DIGITS = {
+            '၀': '0', '၁': '1', '၂': '2', '၃': '3', '၄': '4',
+            '၅': '5', '၆': '6', '၇': '7', '၈': '8', '၉': '9'
+        };
+
+        function sanitizeEnglishPhoneRaw(value) {
+            return String(value ?? '').replace(/[၀-၉]/g, ch => MYANMAR_TO_ENGLISH_DIGITS[ch] || '');
+        }
+
+        function enforceEnglishPhoneInput(inputEl) {
+            if (!inputEl) return;
+            const errEl = document.getElementById('reg-phone-error');
+            const converted = sanitizeEnglishPhoneRaw(inputEl.value);
+            const hadNonEnglishDigitOrLetter = /[၀-၉A-Za-z]/.test(converted) || /[၀-၉]/.test(inputEl.value);
+            const cleaned = converted.replace(/[^0-9+\-\s()]/g, '');
+
+            if (inputEl.value !== cleaned) {
+                inputEl.value = cleaned;
+            }
+
+            const hasMyanmar = /[၀-၉]/.test(converted);
+            const hasLetters = /[A-Za-z]/.test(cleaned);
+            if (errEl) {
+                if (hasMyanmar || hasLetters || hadNonEnglishDigitOrLetter) {
+                    errEl.classList.remove('hidden');
+                } else {
+                    errEl.classList.add('hidden');
+                }
+            }
+        }
+
+        function validateEnglishOnlyPhone(rawPhone) {
+            const val = String(rawPhone ?? '').trim();
+            if (/[၀-၉]/.test(val)) {
+                return { ok: false, message: "ဖုန်းနံပါတ်ကို မြန်မာဂဏန်းဖြင့် ရေး၍မရပါ။ အင်္ဂလိပ်ဂဏန်း (0-9) ဖြင့်သာ ရိုက်ထည့်ပါ။" };
+            }
+            if (!/^[0-9+\-\s()]{6,20}$/.test(val) || !/[0-9]{6,}/.test(val)) {
+                return { ok: false, message: "ကျေးဇူးပြု၍ မှန်ကန်သော အင်္ဂလိပ်ဂဏန်း ဖုန်းနံပါတ် (ဥပမာ - 09421055812) ထည့်သွင်းပါ။" };
+            }
+            return { ok: true, value: val };
+        }
+
         function getDateDaysAgo(days) {
             const d = new Date();
             d.setDate(d.getDate() - days);
@@ -927,15 +961,15 @@
         }
 
         const DEFAULT_DONORS = [
-            { id: "TGY-001", name: "ဦးကျော်ဇင်လတ်", age: 32, gender: "ကျား", blood: "O+", phone: "09-421055812", ward: "ကြီးပွါးရေးရပ်ကွက်", lastDonation: getDateDaysAgo(165), donationDates: [getDateDaysAgo(165)], donationDatesText: getDateDaysAgo(165), donationCount: 1, daysSince: 165, firstTime: false },
-            { id: "TGY-002", name: "မသီရိမွန်", age: 26, gender: "မ", blood: "A+", phone: "09-795412308", ward: "သုဝဏ္ဏရပ်ကွက်", lastDonation: getDateDaysAgo(140), donationDates: [getDateDaysAgo(140)], donationDatesText: getDateDaysAgo(140), donationCount: 1, daysSince: 140, firstTime: false },
-            { id: "TGY-003", name: "ကိုထက်အောင်လင်း", age: 29, gender: "ကျား", blood: "B+", phone: "09-250148963", ward: "စံပြရပ်ကွက်", lastDonation: getDateDaysAgo(60), donationDates: [getDateDaysAgo(60)], donationDatesText: getDateDaysAgo(60), donationCount: 1, daysSince: 60, firstTime: false },
-            { id: "TGY-004", name: "ဒေါ်နွယ်နီဝင်း", age: 38, gender: "မ", blood: "O-", phone: "09-450087412", ward: "ဇဝနရပ်ကွက်", lastDonation: getDateDaysAgo(210), donationDates: [getDateDaysAgo(210)], donationDatesText: getDateDaysAgo(210), donationCount: 1, daysSince: 210, firstTime: false },
-            { id: "TGY-005", name: "မောင်ဖြိုးဝေယံ", age: 23, gender: "ကျား", blood: "AB+", phone: "09-974125890", ward: "ငမိုးရိပ်ရပ်ကွက်", lastDonation: "", donationDates: [], donationDatesText: "", donationCount: 1, daysSince: null, firstTime: true },
-            { id: "TGY-006", name: "ဦးသန်းထိုက်အောင်", age: 41, gender: "ကျား", blood: "B-", phone: "09-5147892", ward: "ဘဝမြင့်ရပ်ကွက်", lastDonation: getDateDaysAgo(135), donationDates: [getDateDaysAgo(135)], donationDatesText: getDateDaysAgo(135), donationCount: 1, daysSince: 135, firstTime: false },
-            { id: "TGY-007", name: "မအိသန္တာကျော်", age: 27, gender: "မ", blood: "O+", phone: "09-785412963", ward: "၁၆/၁ ရပ်ကွက်", lastDonation: getDateDaysAgo(45), donationDates: [getDateDaysAgo(45)], donationDatesText: getDateDaysAgo(45), donationCount: 1, daysSince: 45, firstTime: false },
-            { id: "TGY-008", name: "ကိုရဲရင့်နောင်", age: 30, gender: "ကျား", blood: "A-", phone: "09-420098741", ward: "ရန်ကုန်သစ်ရပ်ကွက်", lastDonation: getDateDaysAgo(190), donationDates: [getDateDaysAgo(190)], donationDatesText: getDateDaysAgo(190), donationCount: 1, daysSince: 190, firstTime: false },
-            { id: "TGY-009", name: "မဇင်မာထွေး", age: 24, gender: "မ", blood: "AB-", phone: "09-965412387", ward: "၁၆/၃ ရပ်ကွက်", lastDonation: "", donationDates: [], donationDatesText: "", donationCount: 1, daysSince: null, firstTime: true }
+            { id: "TGY-001", name: "ဦးကျော်ဇင်လတ်", age: 32, gender: "ကျား", blood: "O+", phone: "09421055812", ward: "ကြီးပွါးရေးရပ်ကွက်", lastDonation: getDateDaysAgo(165), donationDates: [getDateDaysAgo(165)], donationDatesText: getDateDaysAgo(165), donationCount: 1, daysSince: 165, firstTime: false },
+            { id: "TGY-002", name: "မသီရိမွန်", age: 26, gender: "မ", blood: "A+", phone: "09795412308", ward: "သုဝဏ္ဏရပ်ကွက်", lastDonation: getDateDaysAgo(140), donationDates: [getDateDaysAgo(140)], donationDatesText: getDateDaysAgo(140), donationCount: 1, daysSince: 140, firstTime: false },
+            { id: "TGY-003", name: "ကိုထက်အောင်လင်း", age: 29, gender: "ကျား", blood: "B+", phone: "09250148963", ward: "စံပြရပ်ကွက်", lastDonation: getDateDaysAgo(60), donationDates: [getDateDaysAgo(60)], donationDatesText: getDateDaysAgo(60), donationCount: 1, daysSince: 60, firstTime: false },
+            { id: "TGY-004", name: "ဒေါ်နွယ်နီဝင်း", age: 38, gender: "မ", blood: "O-", phone: "09450087412", ward: "ဇဝနရပ်ကွက်", lastDonation: getDateDaysAgo(210), donationDates: [getDateDaysAgo(210)], donationDatesText: getDateDaysAgo(210), donationCount: 1, daysSince: 210, firstTime: false },
+            { id: "TGY-005", name: "မောင်ဖြိုးဝေယံ", age: 23, gender: "ကျား", blood: "AB+", phone: "09974125890", ward: "ငမိုးရိပ်ရပ်ကွက်", lastDonation: "", donationDates: [], donationDatesText: "", donationCount: 1, daysSince: null, firstTime: true },
+            { id: "TGY-006", name: "ဦးသန်းထိုက်အောင်", age: 41, gender: "ကျား", blood: "B-", phone: "0951478920", ward: "ဘဝမြင့်ရပ်ကွက်", lastDonation: getDateDaysAgo(135), donationDates: [getDateDaysAgo(135)], donationDatesText: getDateDaysAgo(135), donationCount: 1, daysSince: 135, firstTime: false },
+            { id: "TGY-007", name: "မအိသန္တာကျော်", age: 27, gender: "မ", blood: "O+", phone: "09785412963", ward: "၁၆/၁ ရပ်ကွက်", lastDonation: getDateDaysAgo(45), donationDates: [getDateDaysAgo(45)], donationDatesText: getDateDaysAgo(45), donationCount: 1, daysSince: 45, firstTime: false },
+            { id: "TGY-008", name: "ကိုရဲရင့်နောင်", age: 30, gender: "ကျား", blood: "A-", phone: "09420098741", ward: "ရန်ကုန်သစ်ရပ်ကွက်", lastDonation: getDateDaysAgo(190), donationDates: [getDateDaysAgo(190)], donationDatesText: getDateDaysAgo(190), donationCount: 1, daysSince: 190, firstTime: false },
+            { id: "TGY-009", name: "မဇင်မာထွေး", age: 24, gender: "မ", blood: "AB-", phone: "09965412387", ward: "၁၆/၃ ရပ်ကွက်", lastDonation: "", donationDates: [], donationDatesText: "", donationCount: 1, daysSince: null, firstTime: true }
         ];
 
         const DEFAULT_REQUESTS = [
@@ -1209,7 +1243,7 @@
                 age: Number(raw.age ?? raw.Age ?? 0) || '',
                 gender: String(raw.gender ?? raw.Gender ?? '').trim(),
                 blood: String(raw.blood ?? raw.bloodGroup ?? raw['Blood Group'] ?? '').trim(),
-                phone: String(raw.phone ?? raw.Phone ?? '').trim(),
+                phone: sanitizeEnglishPhoneRaw(String(raw.phone ?? raw.Phone ?? '').trim()),
                 ward: String(raw.ward ?? raw.Ward ?? '').trim(),
                 lastDonation: lastDonation,
                 donationDates: Array.isArray(raw.donationDates) ? raw.donationDates : (lastDonation ? [lastDonation] : []),
@@ -1240,6 +1274,7 @@
         function resetDonationDatesUI() {
             const list = document.getElementById('donation-dates-list');
             const firstTimeEl = document.getElementById('reg-first-time');
+            const errEl = document.getElementById('reg-phone-error');
             if (list) {
                 list.innerHTML = `
                     <div class="flex items-center gap-2 donation-date-row">
@@ -1251,11 +1286,27 @@
                 `;
             }
             if (firstTimeEl) firstTimeEl.checked = false;
+            if (errEl) errEl.classList.add('hidden');
             syncDonationDatesAndCount();
         }
 
         async function handleDonorSubmit(e) {
             e.preventDefault();
+            const phoneInput = document.getElementById('reg-phone');
+            enforceEnglishPhoneInput(phoneInput);
+            const phoneCheck = validateEnglishOnlyPhone(phoneInput ? phoneInput.value : '');
+            const errEl = document.getElementById('reg-phone-error');
+            if (!phoneCheck.ok) {
+                if (errEl) {
+                    errEl.textContent = phoneCheck.message;
+                    errEl.classList.remove('hidden');
+                }
+                if (phoneInput) phoneInput.focus();
+                showToast(phoneCheck.message);
+                return;
+            }
+            if (errEl) errEl.classList.add('hidden');
+
             const isFirstTime = document.getElementById('reg-first-time').checked;
             const sortedDates = isFirstTime ? [] : getSelectedDonationDates();
             const latestDate = sortedDates.length > 0 ? sortedDates[sortedDates.length - 1] : '';
@@ -1264,7 +1315,7 @@
             const newDonor = {
                 id: "TGY-" + String(donors.length + 1).padStart(3, '0'),
                 name: document.getElementById('reg-name').value.trim(),
-                phone: document.getElementById('reg-phone').value.trim(),
+                phone: phoneCheck.value,
                 age: parseInt(document.getElementById('reg-age').value, 10),
                 gender: document.getElementById('reg-gender').value,
                 blood: document.getElementById('reg-blood').value,
@@ -1909,7 +1960,7 @@
                     age: 26,
                     gender: "ကျား",
                     ward: "ကြီးပွါးရေးရပ်ကွက်",
-                    phone: "09-421055812",
+                    phone: "09421055812",
                     lastDonation: "2025-11-10",
                     donationDates: ["2025-05-05", "2025-11-10"],
                     donationCount: 2,
@@ -2063,7 +2114,7 @@
                     age: 25,
                     gender: "ကျား",
                     blood: "O+",
-                    phone: "09-000000000",
+                    phone: "09000000000",
                     ward: "ကြီးပွါးရေးရပ်ကွက်",
                     lastDonation: "2026-06-26",
                     donationDates: ["2026-06-26"],
