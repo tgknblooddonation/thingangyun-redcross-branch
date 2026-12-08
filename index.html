@@ -183,7 +183,7 @@
         </div>
     </section>
 
-    <!-- Emergency Blood Request Section (Direct to Admin Team Only - No Donor Directory or Donor Contacts) -->
+    <!-- Emergency Blood Request Section -->
     <section id="emergency-admin-contact" class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
@@ -614,6 +614,9 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
+                    <button type="button" onclick="syncDonorsFromGoogleSheet(true)" class="px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-xs font-bold text-emerald-800">
+                        Sheet Sync
+                    </button>
                     <button type="button" onclick="lockAdminSession()" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600">
                         Lock Admin
                     </button>
@@ -721,7 +724,6 @@
 
             <!-- ADMIN TAB 3: Telegram Bot, Google Sheets & Banner Settings -->
             <div id="admin-panel-settings" class="hidden space-y-5">
-                <!-- Step-by-Step Guide for @BotFather & Chat ID -->
                 <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200 space-y-2 text-xs sm:text-[13px] text-slate-800 myanmar-text">
                     <div class="flex items-center justify-between">
                         <span class="font-bold text-sky-900 flex items-center gap-1.5">
@@ -731,9 +733,9 @@
                         <span id="tg-connection-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700">မချိတ်ဆက်ရသေးပါ</span>
                     </div>
                     <ol class="list-decimal list-inside space-y-1 text-slate-700">
-                        <li>Telegram တွင် <strong>@BotFather</strong> ကို ဖွင့်ပြီး <code class="bg-white px-1.5 py-0.5 rounded border border-sky-200">/newbot</code> ရိုက်ကာ Bot အသစ်ဖန်တီးပြီး <strong>Bot Token</strong> (ဥပမာ <code class="bg-white px-1 rounded">123456:ABC-xyz...</code>) ကို ကူးယူပါ။</li>
-                        <li>Admin အဖွဲ့ဝင်များ ရှိသော <strong>Telegram Group</strong> သို့မဟုတ် <strong>Channel</strong> ထဲသို့ Bot ကို ထည့်ပြီး <strong>Admin</strong> အဖြစ် ခန့်အပ်ပါ၊ Group ထဲတွင် <code class="bg-white px-1 rounded">/start</code> သို့မဟုတ် စာတစ်ကြောင်း ပို့ပါ။</li>
-                        <li>Group / Channel ၏ <strong>Chat ID</strong> ကို ရယူရန် Browser တွင် <code class="bg-white px-1 rounded break-all">https://api.telegram.org/bot&lt;BOT_TOKEN&gt;/getUpdates</code> ကို ဖွင့်ပြီး <code class="bg-white px-1 rounded">"chat":{"id": -100...}</code> မှ <strong>-100</strong> ရှေ့ဆက်ပါသော ဂဏန်းအပြည့် (ဥပမာ <code class="bg-white px-1 rounded">-1001234567890</code>) ကို ကူးယူထည့်သွင်းပါ။</li>
+                        <li>Telegram တွင် <strong>@BotFather</strong> ကို ဖွင့်ပြီး <code class="bg-white px-1.5 py-0.5 rounded border border-sky-200">/newbot</code> ရိုက်ကာ Bot အသစ်ဖန်တီးပြီး <strong>Bot Token</strong> ကို ကူးယူပါ။</li>
+                        <li>Admin Group ထဲသို့ Bot ကို ထည့်ပြီး <strong>Admin</strong> ခန့်ပါ၊ Group ထဲတွင် စာတစ်ကြောင်း ပို့ပါ။</li>
+                        <li>Group ၏ <strong>Chat ID</strong> (ဥပမာ <code class="bg-white px-1 rounded">-1001234567890</code>) ကို ထည့်သွင်းပါ။</li>
                     </ol>
                 </div>
 
@@ -778,7 +780,6 @@
 
                     <div id="tg-test-feedback" class="hidden p-3 rounded-xl text-xs font-medium myanmar-text"></div>
 
-                    <!-- Preview Alert Format & Copy Template -->
                     <div id="tg-preview-panel" class="hidden p-4 rounded-2xl bg-slate-900 text-slate-100 space-y-3 border border-slate-800">
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
                             <div class="flex items-center gap-2">
@@ -796,7 +797,6 @@
                         <pre id="tg-preview-text" class="text-xs font-mono whitespace-pre-wrap text-slate-200 leading-relaxed bg-slate-950/70 p-3 rounded-xl border border-slate-800"></pre>
                     </div>
 
-                    <!-- Notification Delivery Log -->
                     <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
@@ -805,15 +805,13 @@
                             </span>
                             <button type="button" onclick="clearTelegramDeliveryLogs()" class="text-[11px] font-semibold text-slate-500 hover:text-crimson-600">မှတ်တမ်းရှင်းရန်</button>
                         </div>
-                        <div id="tg-delivery-log-list" class="space-y-2 max-h-48 overflow-y-auto text-xs">
-                            <!-- Populated via JS -->
-                        </div>
+                        <div id="tg-delivery-log-list" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Google Apps Script Webhook URL (Optional)</label>
                         <div class="flex flex-col sm:flex-row gap-2">
-                            <input type="url" id="cfg-gsheet-url" oninput="syncTelegramInputsToConfig()" placeholder="https://script.google.com/macros/s/AKfycbzTEQ_gxl_shG5XPEDk_XfDNqOTkitNs8ccs0omMVc95n8-PXyPqagfAvsmbgJ-Bq_c/exec/macros/s/..." class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-mono focus:border-crimson-600 focus:outline-none">
+                            <input type="url" id="cfg-gsheet-url" oninput="syncTelegramInputsToConfig()" placeholder="https://script.google.com/macros/s/..." class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-mono focus:border-crimson-600 focus:outline-none">
                             <button type="button" id="btn-test-gsheet" onclick="testGoogleSheetWebhook()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 transition-colors">
                                 <i data-lucide="sheet" class="w-3.5 h-3.5"></i>
                                 <span>Test Google Sheet</span>
@@ -822,14 +820,12 @@
                         <p id="gsheet-test-status" class="hidden mt-1.5 text-xs font-medium myanmar-text"></p>
                     </div>
 
-                    <!-- Admin Password Change Setting -->
                     <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
                         <label class="block text-xs font-bold text-slate-800">Admin ဝင်ရောက်ရန် Password အသစ် (Optional)</label>
                         <input type="text" id="cfg-admin-password" placeholder="မူလ Password: tgkn2026" class="w-full rounded-xl border border-amber-300 bg-white px-3.5 py-2 text-xs font-mono focus:border-crimson-600 focus:outline-none">
                         <p class="text-[11px] text-slate-600">အလွတ်ထားပါက မူလ Password <code class="bg-white px-1 rounded border border-amber-200">tgkn2026</code> ကို ဆက်လက်အသုံးပြုပါမည်။</p>
                     </div>
 
-                    <!-- Banner Image Re-select / Upload -->
                     <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                         <div class="flex items-center justify-between">
                             <label class="block text-xs font-bold text-slate-700">Campaign Banner ပုံ ပြန်လည်ရွေးချယ်တင်ရန်</label>
@@ -892,28 +888,12 @@
     </div>
 
     <script>
-        // Thingangyun Township Wards List
         const THINGANGYUN_WARDS = [
-            "ကြီးပွါးရေးရပ်ကွက်",
-            "သုဝဏ္ဏရပ်ကွက်",
-            "ဇဝနရပ်ကွက်",
-            "ငမိုးရိပ်ရပ်ကွက်",
-            "ဘဝမြင့်ရပ်ကွက်",
-            "စံပြရပ်ကွက်",
-            "ရန်ကုန်သစ်ရပ်ကွက်",
-            "၁၆/၁ ရပ်ကွက်",
-            "၁၆/၂ ရပ်ကွက်",
-            "၁၆/၃ ရပ်ကွက်",
-            "၁၆/၄ ရပ်ကွက်",
-            "က ရပ်ကွက်",
-            "ခ ရပ်ကွက်",
-            "ဂ ရပ်ကွက်",
-            "ဃ ရပ်ကွက်",
-            "မိချောင်းကန် (၁/၂/၃) ရပ်ကွက်",
-            "ဆ/က ရပ်ကွက်",
-            "ဆ/ခ ရပ်ကွက်",
-            "လေးထောင့်ကန်ရပ်ကွက်",
-            "သုမင်္ဂလာရပ်ကွက်"
+            "ကြီးပွါးရေးရပ်ကွက်", "သုဝဏ္ဏရပ်ကွက်", "ဇဝနရပ်ကွက်", "ငမိုးရိပ်ရပ်ကွက်",
+            "ဘဝမြင့်ရပ်ကွက်", "စံပြရပ်ကွက်", "ရန်ကုန်သစ်ရပ်ကွက်", "၁၆/၁ ရပ်ကွက်",
+            "၁၆/၂ ရပ်ကွက်", "၁၆/၃ ရပ်ကွက်", "၁၆/၄ ရပ်ကွက်", "က ရပ်ကွက်",
+            "ခ ရပ်ကွက်", "ဂ ရပ်ကွက်", "ဃ ရပ်ကွက်", "မိချောင်းကန် (၁/၂/၃) ရပ်ကွက်",
+            "ဆ/က ရပ်ကွက်", "ဆ/ခ ရပ်ကွက်", "လေးထောင့်ကန်ရပ်ကွက်", "သုမင်္ဂလာရပ်ကွက်"
         ];
 
         const BLOOD_GROUPS = ["ALL", "O+", "O-", "A+", "A-", "B+", "B-", "AB+", "AB-"];
@@ -926,7 +906,6 @@
             return d.toISOString().split('T')[0];
         }
 
-        // Pre-loaded Realistic Donor Records for Admin View
         const DEFAULT_DONORS = [
             { id: "TGY-001", name: "ဦးကျော်ဇင်လတ်", age: 32, gender: "ကျား", blood: "O+", phone: "09-421055812", ward: "ကြီးပွါးရေးရပ်ကွက်", lastDonation: getDateDaysAgo(165), firstTime: false },
             { id: "TGY-002", name: "မသီရိမွန်", age: 26, gender: "မ", blood: "A+", phone: "09-795412308", ward: "သုဝဏ္ဏရပ်ကွက်", lastDonation: getDateDaysAgo(140), firstTime: false },
@@ -986,14 +965,10 @@
                 errEl.classList.add('hidden');
                 errEl.textContent = '';
             }
-            if (input) {
-                input.value = '';
-            }
+            if (input) input.value = '';
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            if (typeof lucide !== 'undefined' && lucide.createIcons) {
-                lucide.createIcons();
-            }
+            if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
             setTimeout(() => input && input.focus(), 50);
         }
 
@@ -1053,15 +1028,25 @@
             }));
         }
 
+        function saveIntegrationSettings(e) {
+            e.preventDefault();
+            syncTelegramInputsToConfig();
+            const passEl = document.getElementById('cfg-admin-password');
+            if (passEl) {
+                integrationConfig.adminPassword = passEl.value.trim();
+                persistTelegramConfig();
+            }
+            showToast("ဆက်တင်များကို သိမ်းဆည်းပြီးပါပြီ။");
+            syncDonorsFromGoogleSheet(true);
+        }
+
         function appendTelegramDeliveryLog(entry) {
             telegramDeliveryLogs.unshift({
                 id: 'LOG-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
                 timestamp: new Date().toLocaleString('my-MM'),
                 ...entry
             });
-            if (telegramDeliveryLogs.length > 30) {
-                telegramDeliveryLogs = telegramDeliveryLogs.slice(0, 30);
-            }
+            if (telegramDeliveryLogs.length > 30) telegramDeliveryLogs = telegramDeliveryLogs.slice(0, 30);
             localStorage.setItem('tgy_rc_tg_logs', JSON.stringify(telegramDeliveryLogs));
             renderTelegramDeliveryLogs();
         }
@@ -1105,7 +1090,7 @@
                 `;
             }).join('');
         }
-        // Donor Registration Submit & Digital Donor Card Preview
+
         async function handleDonorSubmit(e) {
             e.preventDefault();
             const newDonor = {
@@ -1140,7 +1125,7 @@
 
             const tgBanner = document.getElementById('donor-card-tg-status');
             tgBanner.className = "p-3 rounded-2xl text-xs font-medium text-left myanmar-text bg-sky-50 border border-sky-200 text-sky-900";
-            tgBanner.textContent = "Admin Telegram သို့ စာရင်းသွင်းမှု အကြောင်းကြားနေပါသည်...";
+            tgBanner.textContent = "Google Sheet နှင့် Admin Telegram သို့ စာရင်းသွင်းမှု အကြောင်းကြားနေပါသည်...";
 
             const modal = document.getElementById('donor-card-modal');
             modal.classList.remove('hidden');
@@ -1155,10 +1140,10 @@
 
             if (result.status === 'SENT') {
                 tgBanner.className = "p-3 rounded-2xl text-xs font-semibold text-left myanmar-text bg-emerald-50 border border-emerald-200 text-emerald-900";
-                tgBanner.textContent = "✓ Admin Telegram Group သို့ သွေးလှူရှင်စာရင်း ပို့ပြီးပါပြီ။";
+                tgBanner.textContent = "✓ Google Sheet နှင့် Admin Telegram သို့ သွေးလှူရှင်စာရင်း ပို့ပြီးပါပြီ။";
             } else if (result.status === 'QUEUED') {
                 tgBanner.className = "p-3 rounded-2xl text-xs font-medium text-left myanmar-text bg-amber-50 border border-amber-200 text-amber-900";
-                tgBanner.textContent = `• ${result.detail} (Admin > Telegram Bot ဆက်တင်တွင် Bot Token နှင့် Chat ID ထည့်သွင်းနိုင်ပါသည်)`;
+                tgBanner.textContent = `• ${result.detail}`;
             } else {
                 tgBanner.className = "p-3 rounded-2xl text-xs font-medium text-left myanmar-text bg-crimson-50 border border-crimson-200 text-crimson-900";
                 tgBanner.textContent = `⚠ Telegram ပို့ဆောင်မှု မအောင်မြင်ပါ: ${result.detail}`;
@@ -1171,7 +1156,6 @@
             modal.classList.remove('flex');
         }
 
-        // Emergency Blood Request Submitted Directly to Admin Team
         async function handleEmergencySubmit(e) {
             e.preventDefault();
             const newReq = {
@@ -1299,11 +1283,11 @@
                             <div class="flex items-start justify-between gap-2">
                                 <div class="flex items-center gap-3">
                                     <div class="w-11 h-11 rounded-xl bg-crimson-50 border border-crimson-100 text-crimson-700 flex items-center justify-center font-extrabold text-base shrink-0">
-                                        ${donor.blood}
+                                        ${escapeHtml(donor.blood)}
                                     </div>
                                     <div>
-                                        <h4 class="font-bold text-slate-900 text-sm sm:text-base">${donor.name}</h4>
-                                        <p class="text-xs text-slate-500">${donor.gender} • အသက် ${donor.age} နှစ် • ${donor.id}</p>
+                                        <h4 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHtml(donor.name)}</h4>
+                                        <p class="text-xs text-slate-500">${escapeHtml(donor.gender)} • အသက် ${escapeHtml(donor.age)} နှစ် • ${escapeHtml(donor.id)}</p>
                                     </div>
                                 </div>
                             </div>
@@ -1311,20 +1295,20 @@
                             <div class="mt-3 space-y-1 text-xs text-slate-600">
                                 <div class="flex items-center gap-1.5">
                                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                                    <span class="font-medium text-slate-800">${donor.ward}</span>
+                                    <span class="font-medium text-slate-800">${escapeHtml(donor.ward)}</span>
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                                    <span>${lastDateText}</span>
+                                    <span>${escapeHtml(lastDateText)}</span>
                                 </div>
                             </div>
                         </div>
 
                         <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
                             ${badgeHtml}
-                            <a href="tel:${donor.phone}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-crimson-600 text-white text-xs font-bold transition-colors">
+                            <a href="tel:${escapeHtml(donor.phone)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-crimson-600 text-white text-xs font-bold transition-colors">
                                 <i data-lucide="phone" class="w-3 h-3"></i>
-                                <span>${donor.phone}</span>
+                                <span>${escapeHtml(donor.phone)}</span>
                             </a>
                         </div>
                     </div>
@@ -1333,12 +1317,26 @@
             lucide.createIcons();
         }
 
+        function parseFlexibleDate(dateStr) {
+            if (!dateStr) return null;
+            const s = String(dateStr).trim();
+            const dmy = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+            if (dmy) {
+                const day = parseInt(dmy[1], 10);
+                const month = parseInt(dmy[2], 10) - 1;
+                const year = parseInt(dmy[3], 10);
+                return new Date(year, month, day);
+            }
+            const parsed = new Date(s);
+            return isNaN(parsed.getTime()) ? null : parsed;
+        }
+
         function checkDonorEligibility(donor) {
             if (donor.firstTime || !donor.lastDonation) {
                 return { eligible: true, daysSince: null, remainingDays: 0 };
             }
-            const lastDate = new Date(donor.lastDonation);
-            if (isNaN(lastDate.getTime())) {
+            const lastDate = parseFlexibleDate(donor.lastDonation);
+            if (!lastDate) {
                 return { eligible: true, daysSince: null, remainingDays: 0 };
             }
             const now = new Date();
@@ -1468,6 +1466,7 @@
             renderAdminDirectory();
             renderAdminRequests();
             switchAdminTab(initialTab);
+            syncDonorsFromGoogleSheet(false);
             lucide.createIcons();
         }
 
@@ -1522,21 +1521,21 @@
             container.innerHTML = emergencyRequests.map(req => `
                 <div class="rounded-2xl border border-crimson-200 bg-white p-4 shadow-sm space-y-3">
                     <div class="flex items-start justify-between gap-2">
-                        <span class="px-2.5 py-1 rounded-lg bg-crimson-50 text-crimson-700 text-xs font-bold">${req.urgency}</span>
-                        <span class="text-lg font-extrabold bg-crimson-600 text-white px-2.5 py-0.5 rounded-xl">${req.blood}</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-crimson-50 text-crimson-700 text-xs font-bold">${escapeHtml(req.urgency)}</span>
+                        <span class="text-lg font-extrabold bg-crimson-600 text-white px-2.5 py-0.5 rounded-xl">${escapeHtml(req.blood)}</span>
                     </div>
                     <div>
-                        <h5 class="font-bold text-slate-900 text-sm sm:text-base">${req.patient}</h5>
-                        <p class="text-xs text-slate-600 mt-0.5">${req.hospital} (${req.ward || 'သင်္ဃန်းကျွန်း'})</p>
-                        <p class="text-xs text-slate-600 mt-0.5">လိုအပ်ချက်: <strong>${req.units} အိတ်</strong> • ${req.createdAt}</p>
-                        ${req.notes ? `<p class="text-xs text-slate-500 mt-1 italic">မှတ်ချက်: ${req.notes}</p>` : ''}
+                        <h5 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHtml(req.patient)}</h5>
+                        <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(req.hospital)} (${escapeHtml(req.ward || 'သင်္ဃန်းကျွန်း')})</p>
+                        <p class="text-xs text-slate-600 mt-0.5">လိုအပ်ချက်: <strong>${escapeHtml(req.units)} အိတ်</strong> • ${escapeHtml(req.createdAt)}</p>
+                        ${req.notes ? `<p class="text-xs text-slate-500 mt-1 italic">မှတ်ချက်: ${escapeHtml(req.notes)}</p>` : ''}
                     </div>
                     <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <a href="tel:${req.phone}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold">
+                        <a href="tel:${escapeHtml(req.phone)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white text-xs font-bold">
                             <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
-                            <span>${req.phone}</span>
+                            <span>${escapeHtml(req.phone)}</span>
                         </a>
-                        <button type="button" onclick="resolveEmergencyRequest('${req.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold">
+                        <button type="button" onclick="resolveEmergencyRequest('${escapeHtml(req.id)}')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold">
                             သွေးရရှိပြီး
                         </button>
                     </div>
@@ -1545,7 +1544,6 @@
             lucide.createIcons();
         }
 
-        // Export Donors to CSV (Excel Compatible)
         function exportDonorsCSV() {
             const headers = ["ID", "အမည်", "အသက်", "ကျား/မ", "သွေးအုပ်စု", "ဖုန်းနံပါတ်", "ရပ်ကွက်", "နောက်ဆုံးလှူရက်", "ရက် ၁၂၀ အခြေအနေ"];
             const rows = donors.map(d => {
@@ -1567,7 +1565,6 @@
             showToast("CSV / Excel ဖိုင်ကို ဒေါင်းလုဒ်ဆွဲပြီးပါပြီ။");
         }
 
-        // Telegram Bot & Google Sheets Integration Helpers
         function escapeTelegramPlainOrHtml(val) {
             return String(val ?? '');
         }
@@ -1788,7 +1785,7 @@
                 showToast("Telegram စမ်းသပ်စာ ပို့ပြီးပါပြီ။");
             } catch (err) {
                 const detail = err && err.message ? err.message : "ဆက်သွယ်၍ မရပါ။";
-                showTgFeedback('error', `⚠ ပို့ရန် မအောင်မြင်ပါ: ${detail} — Bot Token မှန်/မမှန် နှင့် Bot ကို Group ထဲတွင် Admin ခန့်ထား/မထား စစ်ဆေးပါ။`);
+                showTgFeedback('error', `⚠ ပို့ရန် မအောင်မြင်ပါ: ${detail}`);
                 appendTelegramDeliveryLog({
                     label: "Test Alert",
                     status: 'FAILED',
@@ -1853,13 +1850,13 @@
                     blood: "O+",
                     phone: "09-000000000",
                     ward: "ကြီးပွါးရေးရပ်ကွက်",
-                    lastDonation: "",
-                    firstTime: true
+                    lastDonation: "2026-06-26",
+                    firstTime: false
                 });
 
                 if (statusEl) {
                     statusEl.className = "mt-1.5 text-xs font-semibold myanmar-text text-emerald-700";
-                    statusEl.textContent = "✓ စမ်းသပ်ဒေတာ ပို့ပြီးပါပြီ။ Google Sheet ထဲက 'Donors' Tab ကို ဖွင့်ကြည့်ပါ (မဝင်သေးပါက Apps Script တွင် Deploy > Manage deployments > Edit > New version > Deploy နှင့် Who has access: Anyone ပြန်လုပ်ပါ)။";
+                    statusEl.textContent = "✓ စမ်းသပ်ဒေတာ ပို့ပြီးပါပြီ။ Google Sheet ထဲက 'Donors' Tab ကို ဖွင့်ကြည့်ပါ။";
                     statusEl.classList.remove('hidden');
                 }
                 showToast("Google Sheet စမ်းသပ်ဒေတာ ပို့ပြီးပါပြီ။");
@@ -1873,21 +1870,45 @@
                 if (btn) btn.disabled = false;
             }
         }
+
         async function postPayloadToGoogleSheet(url, eventType, payload) {
             const payloadObj = {
                 eventType: eventType,
                 timestamp: new Date().toISOString(),
                 data: payload
             };
-            const formBody = new URLSearchParams();
-            formBody.append('payload', JSON.stringify(payloadObj));
-
-            await fetch(url, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-                body: formBody.toString()
+            const encoded = encodeURIComponent(JSON.stringify(payloadObj));
+            const separator = url.includes('?') ? '&' : '?';
+            await fetch(`${url}${separator}payload=${encoded}`, {
+                method: 'GET',
+                mode: 'no-cors'
             });
+        }
+
+        async function syncDonorsFromGoogleSheet(showNotice = false) {
+            const url = (integrationConfig.gsheetUrl || '').trim();
+            if (!url || !url.includes('script.google.com')) return;
+            try {
+                const separator = url.includes('?') ? '&' : '?';
+                const res = await fetch(`${url}${separator}action=getDonors`);
+                const json = await res.json();
+                if (json && json.ok && Array.isArray(json.donors) && json.donors.length > 0) {
+                    donors = json.donors;
+                    saveState();
+                    renderAdminStats();
+                    renderAdminDirectory();
+                    if (showNotice) {
+                        showToast(`Google Sheet မှ သွေးလှူရှင် ${donors.length} ဦး ဆွဲယူပြီးပါပြီ။`);
+                    }
+                } else if (showNotice) {
+                    showToast("Google Sheet Sync ပြီးပါပြီ။");
+                }
+            } catch (err) {
+                console.warn("Google Sheet sync error:", err);
+                if (showNotice) {
+                    showToast("Google Sheet မှ ဆွဲယူရန် ခေတ္တမရပါ။");
+                }
+            }
         }
 
         async function sendExternalNotification(eventType, payload, textMessage) {
@@ -1970,7 +1991,6 @@
             }, 3500);
         }
 
-        // Hero Banner Image Management & Fallback
         const DEFAULT_BANNER_SRC = "Gemini_Generated_Image_uy3fzsuy3fzsuy3f.jpeg";
 
         function applySavedBannerImage() {
@@ -2034,7 +2054,6 @@
                     lucide.createIcons();
                 }
 
-                // Open Admin modal directly if URL has ?admin=1 or #admin
                 const params = new URLSearchParams(window.location.search);
                 if (params.get('admin') === '1' || window.location.hash.toLowerCase() === '#admin') {
                     openAdminModal('DIRECTORY');
@@ -2049,3 +2068,13 @@
     </script>
 </body>
 </html>
+```[cite: 7]
+
+---
+
+### နောက်ဆုံး စမ်းသပ်စစ်ဆေးရန် အဆင့်များ
+1. ဒီ `index.html` အသစ်ကို GitHub (`tgknblooddonation/thingangyun-redcross-branch`) ထဲက `index.html` နေရာမှာ Commit/Update လုပ်ပြီး GitHub Pages Update ဖြစ်ဖို့ ၁-၂ မိနစ် စောင့်ပါ[cite: 7]။
+2. `[https://tgknblooddonation.github.io/thingangyun-redcross-branch/](https://tgknblooddonation.github.io/thingangyun-redcross-branch/)` ကို ဖွင့်ပြီး နောက်ဆုံးသွေးလှူရက် `2026-06-26` (၂၆.၆.၂၀၂၆) နဲ့ စမ်းသပ်စာရင်းသွင်းကြည့်ပါ[cite: 7]။
+3. Google Sheet ထဲက **`Donors`** Tab မှာ row အသစ် ရောက်မရောက်နဲ့ Admin ဖွင့်ပြီး စာရင်းထဲ ဝင်/မဝင် စစ်ဆေးကြည့်ပါ[cite: 6, 7]။
+
+GitHub မှာ ဒီ `index.html` ကို တင်ပြီး စမ်းကြည့်လိုက်တဲ့အခါ Google Sheet နဲ့ Admin ထဲ စာရင်းဝင်လာပြီလား ပြောပြပေးပါ။
