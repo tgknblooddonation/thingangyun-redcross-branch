@@ -927,15 +927,15 @@
         }
 
         const DEFAULT_DONORS = [
-            { id: "TGY-001", name: "ဦးကျော်ဇင်လတ်", age: 32, gender: "ကျား", blood: "O+", phone: "09-421055812", ward: "ကြီးပွါးရေးရပ်ကွက်", lastDonation: getDateDaysAgo(165), donationDates: [getDateDaysAgo(165)], donationDatesText: getDateDaysAgo(165), donationCount: 1, firstTime: false },
-            { id: "TGY-002", name: "မသီရိမွန်", age: 26, gender: "မ", blood: "A+", phone: "09-795412308", ward: "သုဝဏ္ဏရပ်ကွက်", lastDonation: getDateDaysAgo(140), donationDates: [getDateDaysAgo(140)], donationDatesText: getDateDaysAgo(140), donationCount: 1, firstTime: false },
-            { id: "TGY-003", name: "ကိုထက်အောင်လင်း", age: 29, gender: "ကျား", blood: "B+", phone: "09-250148963", ward: "စံပြရပ်ကွက်", lastDonation: getDateDaysAgo(60), donationDates: [getDateDaysAgo(60)], donationDatesText: getDateDaysAgo(60), donationCount: 1, firstTime: false },
-            { id: "TGY-004", name: "ဒေါ်နွယ်နီဝင်း", age: 38, gender: "မ", blood: "O-", phone: "09-450087412", ward: "ဇဝနရပ်ကွက်", lastDonation: getDateDaysAgo(210), donationDates: [getDateDaysAgo(210)], donationDatesText: getDateDaysAgo(210), donationCount: 1, firstTime: false },
-            { id: "TGY-005", name: "မောင်ဖြိုးဝေယံ", age: 23, gender: "ကျား", blood: "AB+", phone: "09-974125890", ward: "ငမိုးရိပ်ရပ်ကွက်", lastDonation: "", donationDates: [], donationDatesText: "", donationCount: 1, firstTime: true },
-            { id: "TGY-006", name: "ဦးသန်းထိုက်အောင်", age: 41, gender: "ကျား", blood: "B-", phone: "09-5147892", ward: "ဘဝမြင့်ရပ်ကွက်", lastDonation: getDateDaysAgo(135), donationDates: [getDateDaysAgo(135)], donationDatesText: getDateDaysAgo(135), donationCount: 1, firstTime: false },
-            { id: "TGY-007", name: "မအိသန္တာကျော်", age: 27, gender: "မ", blood: "O+", phone: "09-785412963", ward: "၁၆/၁ ရပ်ကွက်", lastDonation: getDateDaysAgo(45), donationDates: [getDateDaysAgo(45)], donationDatesText: getDateDaysAgo(45), donationCount: 1, firstTime: false },
-            { id: "TGY-008", name: "ကိုရဲရင့်နောင်", age: 30, gender: "ကျား", blood: "A-", phone: "09-420098741", ward: "ရန်ကုန်သစ်ရပ်ကွက်", lastDonation: getDateDaysAgo(190), donationDates: [getDateDaysAgo(190)], donationDatesText: getDateDaysAgo(190), donationCount: 1, firstTime: false },
-            { id: "TGY-009", name: "မဇင်မာထွေး", age: 24, gender: "မ", blood: "AB-", phone: "09-965412387", ward: "၁၆/၃ ရပ်ကွက်", lastDonation: "", donationDates: [], donationDatesText: "", donationCount: 1, firstTime: true }
+            { id: "TGY-001", name: "ဦးကျော်ဇင်လတ်", age: 32, gender: "ကျား", blood: "O+", phone: "09-421055812", ward: "ကြီးပွါးရေးရပ်ကွက်", lastDonation: getDateDaysAgo(165), donationDates: [getDateDaysAgo(165)], donationDatesText: getDateDaysAgo(165), donationCount: 1, daysSince: 165, firstTime: false },
+            { id: "TGY-002", name: "မသီရိမွန်", age: 26, gender: "မ", blood: "A+", phone: "09-795412308", ward: "သုဝဏ္ဏရပ်ကွက်", lastDonation: getDateDaysAgo(140), donationDates: [getDateDaysAgo(140)], donationDatesText: getDateDaysAgo(140), donationCount: 1, daysSince: 140, firstTime: false },
+            { id: "TGY-003", name: "ကိုထက်အောင်လင်း", age: 29, gender: "ကျား", blood: "B+", phone: "09-250148963", ward: "စံပြရပ်ကွက်", lastDonation: getDateDaysAgo(60), donationDates: [getDateDaysAgo(60)], donationDatesText: getDateDaysAgo(60), donationCount: 1, daysSince: 60, firstTime: false },
+            { id: "TGY-004", name: "ဒေါ်နွယ်နီဝင်း", age: 38, gender: "မ", blood: "O-", phone: "09-450087412", ward: "ဇဝနရပ်ကွက်", lastDonation: getDateDaysAgo(210), donationDates: [getDateDaysAgo(210)], donationDatesText: getDateDaysAgo(210), donationCount: 1, daysSince: 210, firstTime: false },
+            { id: "TGY-005", name: "မောင်ဖြိုးဝေယံ", age: 23, gender: "ကျား", blood: "AB+", phone: "09-974125890", ward: "ငမိုးရိပ်ရပ်ကွက်", lastDonation: "", donationDates: [], donationDatesText: "", donationCount: 1, daysSince: null, firstTime: true },
+            { id: "TGY-006", name: "ဦးသန်းထိုက်အောင်", age: 41, gender: "ကျား", blood: "B-", phone: "09-5147892", ward: "ဘဝမြင့်ရပ်ကွက်", lastDonation: getDateDaysAgo(135), donationDates: [getDateDaysAgo(135)], donationDatesText: getDateDaysAgo(135), donationCount: 1, daysSince: 135, firstTime: false },
+            { id: "TGY-007", name: "မအိသန္တာကျော်", age: 27, gender: "မ", blood: "O+", phone: "09-785412963", ward: "၁၆/၁ ရပ်ကွက်", lastDonation: getDateDaysAgo(45), donationDates: [getDateDaysAgo(45)], donationDatesText: getDateDaysAgo(45), donationCount: 1, daysSince: 45, firstTime: false },
+            { id: "TGY-008", name: "ကိုရဲရင့်နောင်", age: 30, gender: "ကျား", blood: "A-", phone: "09-420098741", ward: "ရန်ကုန်သစ်ရပ်ကွက်", lastDonation: getDateDaysAgo(190), donationDates: [getDateDaysAgo(190)], donationDatesText: getDateDaysAgo(190), donationCount: 1, daysSince: 190, firstTime: false },
+            { id: "TGY-009", name: "မဇင်မာထွေး", age: 24, gender: "မ", blood: "AB-", phone: "09-965412387", ward: "၁၆/၃ ရပ်ကွက်", lastDonation: "", donationDates: [], donationDatesText: "", donationCount: 1, daysSince: null, firstTime: true }
         ];
 
         const DEFAULT_REQUESTS = [
@@ -1159,16 +1159,65 @@
         }
 
         function getDonorDonationCount(donor) {
+            const rawCount = donor?.donationCount ?? donor?.totalDonations ?? donor?.['Total Donations'] ?? donor?.['Total Donat'];
+            if (typeof rawCount === 'number' && !isNaN(rawCount)) {
+                return rawCount;
+            }
+            if (rawCount !== undefined && rawCount !== null && String(rawCount).trim() !== '' && !isNaN(Number(rawCount))) {
+                return Number(rawCount);
+            }
             const dates = normalizeDonationDates(donor);
-            if (typeof donor?.donationCount === 'number' && donor.donationCount > 0) {
-                return donor.donationCount;
-            }
-            if (parseInt(donor?.donationCount, 10) > 0) {
-                return parseInt(donor.donationCount, 10);
-            }
             if (dates.length > 0) return dates.length;
             if (donor?.firstTime) return 1;
             return 0;
+        }
+
+        function getDonorDaysSince(donor) {
+            const rawDays = donor?.daysSince ?? donor?.['Days Since Last Donation'] ?? donor?.['Days Since'];
+            if (typeof rawDays === 'number' && !isNaN(rawDays)) {
+                return rawDays;
+            }
+            if (rawDays !== undefined && rawDays !== null && String(rawDays).trim() !== '' && !isNaN(Number(rawDays))) {
+                return Number(rawDays);
+            }
+            const st = checkDonorEligibility(donor);
+            return typeof st.daysSince === 'number' ? st.daysSince : null;
+        }
+
+        function normalizeSheetDonor(raw, index = 0) {
+            const firstTimeVal = String(raw.firstTime ?? raw.FirstTime ?? raw['First Time'] ?? '').trim().toLowerCase();
+            const isFirstTime = typeof raw.firstTime === 'boolean'
+                ? raw.firstTime
+                : (firstTimeVal === 'yes' || firstTimeVal === 'true' || firstTimeVal === '1');
+
+            const lastDonationRaw = raw.lastDonation ?? raw.LastDonation ?? raw['Last Donation'] ?? '';
+            const lastDonation = String(lastDonationRaw ?? '').trim();
+
+            const rawDays = raw.daysSince ?? raw['Days Since Last Donation'] ?? raw['Days Since'];
+            const parsedDays = (rawDays !== undefined && rawDays !== null && String(rawDays).trim() !== '' && !isNaN(Number(rawDays)))
+                ? Number(rawDays)
+                : null;
+
+            const rawCount = raw.donationCount ?? raw.totalDonations ?? raw['Total Donations'] ?? raw['Total Donat'];
+            const parsedCount = (rawCount !== undefined && rawCount !== null && String(rawCount).trim() !== '' && !isNaN(Number(rawCount)))
+                ? Number(rawCount)
+                : (isFirstTime ? 0 : 1);
+
+            return {
+                id: String(raw.id ?? raw.ID ?? `TGY-${String(index + 1).padStart(3, '0')}`).trim(),
+                name: String(raw.name ?? raw.Name ?? '').trim(),
+                age: Number(raw.age ?? raw.Age ?? 0) || '',
+                gender: String(raw.gender ?? raw.Gender ?? '').trim(),
+                blood: String(raw.blood ?? raw.bloodGroup ?? raw['Blood Group'] ?? '').trim(),
+                phone: String(raw.phone ?? raw.Phone ?? '').trim(),
+                ward: String(raw.ward ?? raw.Ward ?? '').trim(),
+                lastDonation: lastDonation,
+                donationDates: Array.isArray(raw.donationDates) ? raw.donationDates : (lastDonation ? [lastDonation] : []),
+                donationDatesText: String(raw.donationDatesText ?? lastDonation ?? '').trim(),
+                donationCount: parsedCount,
+                daysSince: parsedDays,
+                firstTime: isFirstTime
+            };
         }
 
         function syncDonationDatesAndCount() {
@@ -1224,6 +1273,7 @@
                 donationDates: sortedDates,
                 donationDatesText: sortedDates.join(', '),
                 donationCount: donationCount,
+                daysSince: latestDate ? Math.floor((Date.now() - new Date(latestDate).getTime()) / (1000 * 60 * 60 * 24)) : null,
                 firstTime: isFirstTime
             };
 
@@ -1387,8 +1437,11 @@
             grid.innerHTML = filtered.map(donor => {
                 const st = checkDonorEligibility(donor);
                 const countNum = getDonorDonationCount(donor);
+                const daysNum = getDonorDaysSince(donor);
                 const allDates = normalizeDonationDates(donor);
                 const datesSummary = allDates.length > 0 ? ` (${allDates.join(', ')})` : '';
+                const daysSinceLabel = typeof daysNum === 'number' ? `${daysNum} ရက်` : '-';
+
                 const badgeHtml = st.eligible
                     ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> လှူဒါန်းနိုင်သည် (၁၂၀ ရက်ပြည့်)
@@ -1425,9 +1478,13 @@
                                     <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
                                     <span>${escapeHtml(lastDateText)}</span>
                                 </div>
+                                <div class="flex items-center gap-1.5">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5 text-sky-600 shrink-0"></i>
+                                    <span>လှူပြီးရက် (Days Since): <strong>${escapeHtml(daysSinceLabel)}</strong></span>
+                                </div>
                                 <div class="flex items-start gap-1.5">
                                     <i data-lucide="droplet" class="w-3.5 h-3.5 text-crimson-500 shrink-0 mt-0.5"></i>
-                                    <span>လှူဒါန်းအကြိမ်: <strong>${countNum} ကြိမ်</strong>${escapeHtml(datesSummary)}</span>
+                                    <span>အကြိမ်ရေ (Total Donations): <strong>${countNum} ကြိမ်</strong>${escapeHtml(datesSummary)}</span>
                                 </div>
                             </div>
                         </div>
@@ -1460,6 +1517,14 @@
         }
 
         function checkDonorEligibility(donor) {
+            const rawDays = donor?.daysSince ?? donor?.['Days Since Last Donation'] ?? donor?.['Days Since'];
+            if (rawDays !== undefined && rawDays !== null && String(rawDays).trim() !== '' && !isNaN(Number(rawDays))) {
+                const daysSince = Number(rawDays);
+                const eligible = daysSince >= 120;
+                const remainingDays = eligible ? 0 : Math.max(1, 120 - daysSince);
+                return { eligible, daysSince, remainingDays };
+            }
+
             const dates = normalizeDonationDates(donor);
             const latestStr = donor.lastDonation || (dates.length > 0 ? dates[dates.length - 1] : '');
             if (donor.firstTime && !latestStr) {
@@ -1680,15 +1745,17 @@
         }
 
         function exportDonorsCSV() {
-            const headers = ["ID", "အမည်", "အသက်", "ကျား/မ", "သွေးအုပ်စု", "ဖုန်းနံပါတ်", "ရပ်ကွက်", "နောက်ဆုံးလှူရက်", "ရက် ၁၂၀ အခြေအနေ", "လှူဒါန်းအကြိမ်", "လှူခဲ့သည့်ရက်စွဲများ"];
+            const headers = ["ID", "အမည်", "အသက်", "ကျား/မ", "သွေးအုပ်စု", "ဖုန်းနံပါတ်", "ရပ်ကွက်", "နောက်ဆုံးလှူရက်", "လှူပြီးရက် (Days Since)", "ရက် ၁၂၀ အခြေအနေ", "လှူဒါန်းအကြိမ်", "လှူခဲ့သည့်ရက်စွဲများ"];
             const rows = donors.map(d => {
                 const st = checkDonorEligibility(d);
                 const statusText = st.eligible ? "လှူဒါန်းနိုင်သည်" : `နောက်ထပ် ${st.remainingDays} ရက်လို`;
                 const allDates = normalizeDonationDates(d);
                 const lastDate = d.firstTime && !d.lastDonation ? "ပထမဆုံးအကြိမ်" : (d.lastDonation || (allDates.length > 0 ? allDates[allDates.length - 1] : "-"));
+                const daysNum = getDonorDaysSince(d);
+                const daysText = typeof daysNum === 'number' ? daysNum : "-";
                 const countNum = getDonorDonationCount(d);
                 const datesText = allDates.length > 0 ? `"${allDates.join(' | ')}"` : `"${d.firstTime ? 'ပထမဆုံးအကြိမ်' : '-'}"`;
-                return [d.id, d.name, d.age, d.gender, d.blood, `"${d.phone}"`, d.ward, lastDate, statusText, countNum, datesText].join(",");
+                return [d.id, d.name, d.age, d.gender, d.blood, `"${d.phone}"`, d.ward, lastDate, daysText, statusText, countNum, datesText].join(",");
             });
 
             const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
@@ -1718,6 +1785,7 @@
         function formatDonorTelegramMessage(donor) {
             const allDates = normalizeDonationDates(donor);
             const countNum = getDonorDonationCount(donor);
+            const daysNum = getDonorDaysSince(donor);
             const lastDateStr = donor.firstTime && !donor.lastDonation
                 ? "ပထမဆုံးအကြိမ် လှူဒါန်းမည့်သူ"
                 : (donor.lastDonation || (allDates.length > 0 ? allDates[allDates.length - 1] : "-"));
@@ -1732,6 +1800,7 @@
                 `• ရပ်ကွက်: ${escapeTelegramPlainOrHtml(donor.ward)}`,
                 `• ဖုန်းနံပါတ်: ${escapeTelegramPlainOrHtml(donor.phone)}`,
                 `• လှူဒါန်းအကြိမ်: ${countNum} ကြိမ်`,
+                `• လှူပြီးရက်: ${typeof daysNum === 'number' ? daysNum + ' ရက်' : '-'}`,
                 `• လှူခဲ့သည့်ရက်စွဲများ: ${escapeTelegramPlainOrHtml(datesLine)}`,
                 `• နောက်ဆုံးလှူရက်: ${escapeTelegramPlainOrHtml(lastDateStr)}`
             ].join("\n");
@@ -1844,6 +1913,7 @@
                     lastDonation: "2025-11-10",
                     donationDates: ["2025-05-05", "2025-11-10"],
                     donationCount: 2,
+                    daysSince: 165,
                     firstTime: false
                 });
             } else {
@@ -1999,6 +2069,7 @@
                     donationDates: ["2026-06-26"],
                     donationDatesText: "2026-06-26",
                     donationCount: 1,
+                    daysSince: 165,
                     firstTime: false
                 });
 
@@ -2041,7 +2112,7 @@
                 const res = await fetch(`${url}${separator}action=getDonors`);
                 const json = await res.json();
                 if (json && json.ok && Array.isArray(json.donors) && json.donors.length > 0) {
-                    donors = json.donors;
+                    donors = json.donors.map((item, idx) => normalizeSheetDonor(item, idx));
                     saveState();
                     renderAdminStats();
                     renderAdminDirectory();
