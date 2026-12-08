@@ -1332,8 +1332,7 @@
                 "• Website မှ အရေးပေါ်သွေးတောင်းခံရန် နှိပ်ထားပါသည်။",
                 "• Admin ဖုန်း: ၀၉၄၂၆၀၆၀၂၇၃",
                 "• Admin အဖွဲ့မှ လူနာရှင်နှင့် အမြန်ဆုံး ဆက်သွယ်ကူညီပေးပါရန်။"
-            ].join("
-");
+            ].join("\n");
 
             const result = await sendExternalNotification('EMERGENCY_REQUEST', { source: 'user_button' }, alertMsg);
             if (result.status === 'SENT') {
@@ -1692,8 +1691,7 @@
                 return [d.id, d.name, d.age, d.gender, d.blood, `"${d.phone}"`, d.ward, lastDate, statusText, countNum, datesText].join(",");
             });
 
-            const csvContent = "﻿" + [headers.join(","), ...rows].join("
-");
+            const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
             const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
@@ -1736,8 +1734,7 @@
                 `• လှူဒါန်းအကြိမ်: ${countNum} ကြိမ်`,
                 `• လှူခဲ့သည့်ရက်စွဲများ: ${escapeTelegramPlainOrHtml(datesLine)}`,
                 `• နောက်ဆုံးလှူရက်: ${escapeTelegramPlainOrHtml(lastDateStr)}`
-            ].join("
-");
+            ].join("\n");
         }
 
         function formatEmergencyTelegramMessage(req) {
@@ -1751,8 +1748,7 @@
                 `• ဆက်သွယ်ရန်: ${escapeTelegramPlainOrHtml(req.phone)}`,
                 `• အရေးပေါ်အခြေအနေ: ${escapeTelegramPlainOrHtml(req.urgency)}`,
                 req.notes ? `• မှတ်ချက်: ${escapeTelegramPlainOrHtml(req.notes)}` : ""
-            ].filter(Boolean).join("
-");
+            ].filter(Boolean).join("\n");
         }
 
         function syncTelegramInputsToConfig() {
@@ -1917,8 +1913,7 @@
                 "━━━━━━━━━━━━━━━",
                 "• စေတနာသွေးလှူရှင်စနစ် Telegram Bot ချိတ်ဆက်မှု အောင်မြင်ပါသည်။",
                 "• သွေးလှူရှင်စာရင်းသွင်းခြင်းနှင့် အရေးပေါ်သွေးတောင်းခံချက်များ ဤ Group သို့ ဝင်ရောက်ပါမည်။"
-            ].join("
-");
+            ].join("\n");
 
             try {
                 await postToTelegramApi(token, chat, testText);
