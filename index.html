@@ -1671,12 +1671,27 @@
             if (badge) badge.textContent = emergencyRequests.length;
         }
 
-        function resolveEmergencyRequest(reqId) {
+        async function resolveEmergencyRequest(reqId) {
+            const targetReq = emergencyRequests.find(r => r.id === reqId);
             emergencyRequests = emergencyRequests.filter(r => r.id !== reqId);
             saveState();
             updateAdminRequestBadge();
             renderAdminRequests();
             showToast("အရေးပေါ်တောင်းခံချက်ကို ပြီးမြောက်ကြောင်း မှတ်သားပြီးပါပြီ။");
+
+            const url = (integrationConfig.gsheetUrl || '').trim();
+            if (url && url.includes('script.google.com')) {
+                try {
+                    await postPayloadToGoogleSheet(url, 'UPDATE_REQUEST_STATUS', {
+                        id: reqId,
+                        requestId: reqId,
+                        patient: targetReq ? targetReq.patient : '',
+                        status: 'Fulfilled'
+                    });
+                } catch (err) {
+                    console.warn("Google Sheet status update error:", err);
+                }
+            }
         }
 
         function toggleFirstTimeDonor(checkbox) {
