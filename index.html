@@ -858,7 +858,7 @@
                             <button type="button" onclick="resetBannerImage()" class="text-[11px] font-semibold text-crimson-600 hover:underline">မူလပုံ ပြန်ထားရန်</button>
                         </div>
                         <input type="file" id="cfg-banner-file" accept="image/*" onchange="handleBannerFileUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-crimson-50 file:text-crimson-700 hover:file:bg-crimson-100">
-                        <p class="text-[11px] text-slate-500">မူရင်းဖိုင် <code class="bg-white px-1 rounded border border-slate-200">Gemini_Generated_Image_uy3fzsuy3fzsuy3f.jpeg</code> ကို အသုံးပြုထားပါသည်။</p>
+                        <p class="text-[11px] text-slate-500">မူရင်းဖိုင် <code class="bg-white px-1 rounded border border-slate-200">blood-donation-banner-1200x675.webp</code> ကို အသုံးပြုထားပါသည်။</p>
                     </div>
 
                     <div class="pt-3 flex items-center justify-between gap-3 border-t border-slate-100">
@@ -1464,8 +1464,7 @@
                 "• Website မှ အရေးပေါ်သွေးတောင်းခံရန် နှိပ်ထားပါသည်။",
                 "• Admin ဖုန်း: ၀၉၄၂၆၀၆၀၂၇၃",
                 "• Admin အဖွဲ့မှ လူနာရှင်နှင့် အမြန်ဆုံး ဆက်သွယ်ကူညီပေးပါရန်။"
-            ].join("
-");
+            ].join("\n");
 
             const result = await sendExternalNotification('EMERGENCY_REQUEST', { source: 'user_button' }, alertMsg);
             if (result.status === 'SENT') {
@@ -1582,7 +1581,7 @@
                     </div>
                 `;
             }).join('');
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
         }
 
         function parseFlexibleDate(dateStr) {
@@ -1689,7 +1688,7 @@
                     </div>
                 `;
             }
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
         }
 
         function populateWardSelects() {
@@ -1750,7 +1749,7 @@
             renderAdminRequests();
             switchAdminTab(initialTab);
             syncDonorsFromGoogleSheet(false);
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
         }
 
         function closeAdminModal() {
@@ -1791,7 +1790,7 @@
                 renderAlertPreviewText();
                 renderTelegramDeliveryLogs();
             }
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
         }
 
         function renderAdminRequests() {
@@ -1824,7 +1823,7 @@
                     </div>
                 </div>
             `).join('');
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
         }
 
         function exportDonorsCSV() {
@@ -1841,8 +1840,7 @@
                 return [d.id, d.name, d.age, d.gender, d.blood, `"${d.phone}"`, d.ward, lastDate, daysText, statusText, countNum, datesText].join(",");
             });
 
-            const csvContent = "﻿" + [headers.join(","), ...rows].join("
-");
+            const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
             const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
@@ -1887,8 +1885,7 @@
                 `• လှူပြီးရက်: ${typeof daysNum === 'number' ? daysNum + ' ရက်' : '-'}`,
                 `• လှူခဲ့သည့်ရက်စွဲများ: ${escapeTelegramPlainOrHtml(datesLine)}`,
                 `• နောက်ဆုံးလှူရက်: ${escapeTelegramPlainOrHtml(lastDateStr)}`
-            ].join("
-");
+            ].join("\n");
         }
 
         function formatEmergencyTelegramMessage(req) {
@@ -1902,8 +1899,7 @@
                 `• ဆက်သွယ်ရန်: ${escapeTelegramPlainOrHtml(req.phone)}`,
                 `• အရေးပေါ်အခြေအနေ: ${escapeTelegramPlainOrHtml(req.urgency)}`,
                 req.notes ? `• မှတ်ချက်: ${escapeTelegramPlainOrHtml(req.notes)}` : ""
-            ].filter(Boolean).join("
-");
+            ].filter(Boolean).join("\n");
         }
 
         function syncTelegramInputsToConfig() {
@@ -2069,8 +2065,7 @@
                 "━━━━━━━━━━━━━━━",
                 "• စေတနာသွေးလှူရှင်စနစ် Telegram Bot ချိတ်ဆက်မှု အောင်မြင်ပါသည်။",
                 "• သွေးလှူရှင်စာရင်းသွင်းခြင်းနှင့် အရေးပေါ်သွေးတောင်းခံချက်များ ဤ Group သို့ ဝင်ရောက်ပါမည်။"
-            ].join("
-");
+            ].join("\n");
 
             try {
                 await postToTelegramApi(token, chat, testText);
@@ -2314,7 +2309,7 @@
             const fallbackEl = document.getElementById('hero-banner-fallback');
             if (fallbackEl) {
                 fallbackEl.classList.remove('hidden');
-                lucide.createIcons();
+                if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
             }
         }
 
