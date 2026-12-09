@@ -529,7 +529,7 @@
                     <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
                         <li class="flex items-start gap-2.5">
                             <i data-lucide="map-pin" class="w-4 h-4 text-crimson-500 shrink-0 mt-1"></i>
-                            <span>သင်္ဃန်းကျွန်းမြို့နယ်ကြက်ခြေနီအသင်းခွဲရုံး၊ ကြီးပွါးရေးရပ်ကွက်၊ သင်္ဃန်းကျွန်းမြို့နယ်၊ ရန်ကုန်တိုင်းဒေသကြီး။</span>
+                            <span>သင်္ဃန်းကျွန်းမြို့နယ်ကြက်ခြေနီအသင်းခွဲရုံး၊ က ရပ်ကွက်၊ သင်္ဃန်းကျွန်းမြို့နယ်၊ ရန်ကုန်တိုင်းဒေသကြီး။</span>
                         </li>
                         <li class="flex items-center gap-2.5">
                             <i data-lucide="phone" class="w-4 h-4 text-crimson-500 shrink-0"></i>
@@ -598,7 +598,7 @@
                     <div class="grid grid-cols-2 gap-2 pt-2 text-xs">
                         <div>
                             <p class="text-[10px] text-red-200">ရပ်ကွက်</p>
-                            <p id="card-ward" class="font-semibold">ကြီးပွါးရေးရပ်ကွက်</p>
+                            <p id="card-ward" class="font-semibold">က ရပ်ကွက်</p>
                         </div>
                         <div>
                             <p class="text-[10px] text-red-200">လှူဒါန်းနိုင်မှု အခြေအနေ</p>
@@ -915,11 +915,45 @@
 
     <script>
         const THINGANGYUN_WARDS = [
-            "ကြီးပွါးရေးရပ်ကွက်", "သုဝဏ္ဏရပ်ကွက်", "ဇဝနရပ်ကွက်", "ငမိုးရိပ်ရပ်ကွက်",
-            "ဘဝမြင့်ရပ်ကွက်", "စံပြရပ်ကွက်", "ရန်ကုန်သစ်ရပ်ကွက်", "၁၆/၁ ရပ်ကွက်",
-            "၁၆/၂ ရပ်ကွက်", "၁၆/၃ ရပ်ကွက်", "၁၆/၄ ရပ်ကွက်", "က ရပ်ကွက်",
-            "ခ ရပ်ကွက်", "ဂ ရပ်ကွက်", "ဃ ရပ်ကွက်", "မိချောင်းကန် (၁/၂/၃) ရပ်ကွက်",
-            "ဆ/က ရပ်ကွက်", "ဆ/ခ ရပ်ကွက်", "လေးထောင့်ကန်ရပ်ကွက်", "သုမင်္ဂလာရပ်ကွက်"
+            "က ရပ်ကွက်",
+            "ခ ရပ်ကွက်",
+            "ဂ ရပ်ကွက်",
+            "ဃ ရပ်ကွက်",
+            "င/က ရပ်ကွက်",
+            "င/ခ ရပ်ကွက်",
+            "ဗိုလ်ကံညွန့်ရပ်ကွက်",
+            "ဘဏ်ရိပ်သာရပ်ကွက်",
+            "ရန်အောင်ရပ်ကွက်",
+            "ဦးစံဖေရပ်ကွက်",
+            "သွတ်ဝိုင်းကြီးရပ်ကွက်",
+            "သုမင်္ဂလာ/စ-သုမင်္ဂလာရပ်ကွက်",
+            "နနွင်းကုန်းရပ်ကွက်",
+            "ဆ/က ရပ်ကွက်",
+            "ဆ/ခ ရပ်ကွက်",
+            "ဇ (တောင်) ရပ်ကွက်",
+            "ဇ (မြောက်) ရပ်ကွက်",
+            "ဇဝနရပ်ကွက်",
+            "ကျိုက္ကဆံ (အနောက်) ရပ်ကွက်",
+            "ဘဝမြင့်ရပ်ကွက်",
+            "ငမိုးရိပ်ရပ်ကွက်",
+            "စံပြရပ်ကွက်",
+            "ကြီးပွားရေးရပ်ကွက်",
+            "လေးထောင့်ကန်ရပ်ကွက်",
+            "ရန်ကုန်သစ်ရပ်ကွက်",
+            "အမှတ် (၂၄) သုဝဏ္ဏရပ်ကွက်",
+            "အမှတ် (၂၅) သုဝဏ္ဏရပ်ကွက်",
+            "အမှတ် (၂၉) သုဝဏ္ဏရပ်ကွက်",
+            "စုပေါင်းအိမ်ရာရပ်ကွက်",
+            "အောင်ဆုပန်ရပ်ကွက်",
+            "မိချောင်းကန် အမှတ် (၁) ရပ်ကွက်",
+            "မိချောင်းကန် အမှတ် (၂) ရပ်ကွက်",
+            "မိချောင်းကန် အမှတ် (၃) ရပ်ကွက်",
+            "အမှတ် (၁၆/၁) ရပ်ကွက်",
+            "အမှတ် (၁၆/၂) ရပ်ကွက်",
+            "အမှတ် (၁၆/၃) ရပ်ကွက်",
+            "အမှတ် (၁၆/၄) ရပ်ကွက်",
+            "ဆယ်သိန်းရပ်ကွက်",
+            "ဘီတီအက်ဖ် (B.T.F)ရပ်ကွက်"
         ];
 
         const BLOOD_GROUPS = ["ALL", "O+", "O-", "A+", "A-", "B+", "B-", "AB+", "AB-"];
@@ -975,7 +1009,7 @@
         }
 
         const DEFAULT_DONORS = [
-            { id: "TGY-001", name: "ဦးကျော်ဇင်လတ်", age: 32, gender: "ကျား", blood: "O+", phone: "09421055812", ward: "ကြီးပွါးရေးရပ်ကွက်", lastDonation: getDateDaysAgo(165), donationDates: [getDateDaysAgo(165)], donationDatesText: getDateDaysAgo(165), donationCount: 1, daysSince: 165, firstTime: false },
+            { id: "TGY-001", name: "ဦးကျော်ဇင်လတ်", age: 32, gender: "ကျား", blood: "O+", phone: "09421055812", ward: "က ရပ်ကွက်", lastDonation: getDateDaysAgo(165), donationDates: [getDateDaysAgo(165)], donationDatesText: getDateDaysAgo(165), donationCount: 1, daysSince: 165, firstTime: false },
             { id: "TGY-002", name: "မသီရိမွန်", age: 26, gender: "မ", blood: "A+", phone: "09795412308", ward: "သုဝဏ္ဏရပ်ကွက်", lastDonation: getDateDaysAgo(140), donationDates: [getDateDaysAgo(140)], donationDatesText: getDateDaysAgo(140), donationCount: 1, daysSince: 140, firstTime: false },
             { id: "TGY-003", name: "ကိုထက်အောင်လင်း", age: 29, gender: "ကျား", blood: "B+", phone: "09250148963", ward: "စံပြရပ်ကွက်", lastDonation: getDateDaysAgo(60), donationDates: [getDateDaysAgo(60)], donationDatesText: getDateDaysAgo(60), donationCount: 1, daysSince: 60, firstTime: false },
             { id: "TGY-004", name: "ဒေါ်နွယ်နီဝင်း", age: 38, gender: "မ", blood: "O-", phone: "09450087412", ward: "ဇဝနရပ်ကွက်", lastDonation: getDateDaysAgo(210), donationDates: [getDateDaysAgo(210)], donationDatesText: getDateDaysAgo(210), donationCount: 1, daysSince: 210, firstTime: false },
@@ -993,7 +1027,7 @@
                 blood: "O+",
                 units: 2,
                 hospital: "သင်္ဃန်းကျွန်းစံပြဆေးရုံကြီး (ခွဲစိတ်ဆောင်)",
-                ward: "ကြီးပွါးရေးရပ်ကွက်",
+                ward: "က ရပ်ကွက်",
                 phone: "09-421188990",
                 urgency: "အရေးပေါ် (ယနေ့အတွင်း)",
                 notes: "သွေးအရေးပေါ်လိုအပ်ပါသည်",
@@ -1990,7 +2024,7 @@
                     blood: "O+",
                     age: 26,
                     gender: "ကျား",
-                    ward: "ကြီးပွါးရေးရပ်ကွက်",
+                    ward: "က ရပ်ကွက်",
                     phone: "09421055812",
                     lastDonation: "2025-11-10",
                     donationDates: ["2025-05-05", "2025-11-10"],
@@ -2004,7 +2038,7 @@
                     blood: "O+",
                     units: 2,
                     hospital: "သင်္ဃန်းကျွန်းစံပြဆေးရုံကြီး",
-                    ward: "ကြီးပွါးရေးရပ်ကွက်",
+                    ward: "က ရပ်ကွက်",
                     phone: "09-421188990",
                     urgency: "အရေးပေါ် (ယနေ့အတွင်း)",
                     notes: "ခွဲစိတ်ဆောင်အတွက် အရေးပေါ်လိုအပ်ပါသည်"
@@ -2146,7 +2180,7 @@
                     gender: "ကျား",
                     blood: "O+",
                     phone: "09000000000",
-                    ward: "ကြီးပွါးရေးရပ်ကွက်",
+                    ward: "က ရပ်ကွက်",
                     lastDonation: "2026-06-26",
                     donationDates: ["2026-06-26"],
                     donationDatesText: "2026-06-26",
