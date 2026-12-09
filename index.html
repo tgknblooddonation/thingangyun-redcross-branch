@@ -640,7 +640,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="syncDonorsFromGoogleSheet(true)" class="px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-xs font-bold text-emerald-800">
+                    <button type="button" onclick="syncAllFromGoogleSheet(true)" class="px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-xs font-bold text-emerald-800">
                         Sheet Sync
                     </button>
                     <button type="button" onclick="lockAdminSession()" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-600">
@@ -1139,7 +1139,7 @@
                 persistTelegramConfig();
             }
             showToast("ဆက်တင်များကို သိမ်းဆည်းပြီးပါပြီ။");
-            syncDonorsFromGoogleSheet(true);
+            syncAllFromGoogleSheet(true);
         }
 
         function appendTelegramDeliveryLog(entry) {
@@ -1797,7 +1797,7 @@
             renderAdminDirectory();
             renderAdminRequests();
             switchAdminTab(initialTab);
-            syncDonorsFromGoogleSheet(false);
+            syncAllFromGoogleSheet(false);
             if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
         }
 
@@ -2235,27 +2235,85 @@
             });
         }
 
+        function normalizeSheetRequest(raw, index = 0) {
+            const statusVal = String(raw.status ?? raw.Status ?? 'Pending').trim();
+            const rawDate = String(raw.createdAt ?? raw.timestamp ?? raw.Timestamp ?? '').trim();
+            return {
+                id: String(raw.id ?? raw.requestId ?? raw['Request ID'] ?? `REQ-${index + 1}`).trim(),
+                patient: String(raw.patient ?? raw.patientName ?? raw['Patient Name'] ?? '').trim(),
+                blood: String(raw.blood ?? raw.bloodGroup ?? raw['Blood Group'] ?? '').trim(),
+                units: Number(raw.units ?? raw.Units ?? 1) || 1,
+                hospital: String(raw.hospital ?? raw.Hospital ?? '').trim(),
+                ward: String(raw.ward ?? raw.Ward ?? 'သင်္ဃန်းကျွန်း').trim(),
+                phone: sanitizeEnglishPhoneRaw(String(raw.phone ?? raw.Phone ?? '').trim()),
+                urgency: String(raw.urgency ?? raw.Urgency ?? 'အရေးပေါ် (ယနေ့အတွင်း)').trim(),
+                notes: String(raw.notes ?? raw.Notes ?? '').trim(),
+                status: statusVal,
+                createdAt: rawDate || 'Google Sheet'
+            };
+        }
+
         async function syncDonorsFromGoogleSheet(showNotice = false) {
             const url = (integrationConfig.gsheetUrl || '').trim();
-            if (!url || !url.includes('script.google.com')) return;
+            if (!url || !url.includes('script.google.com')) return 0;
             try {
                 const separator = url.includes('?') ? '&' : '?';
                 const res = await fetch(`${url}${separator}action=getDonors`);
                 const json = await res.json();
-                if (json && json.ok && Array.isArray(json.donors) && json.donors.length > 0) {
-                    donors = json.donors.map((item, idx) => normalizeSheetDonor(item, idx));
-                    saveState();
-                    renderAdminStats();
-                    renderAdminDirectory();
+                if (json && json.ok && Array.isArray(json.donors)) {
+                    if (json.donors.length > 0) {
+                        donors = json.donors.map((item, idx) => normalizeSheetDonor(item, idx));
+                        saveState();
+                        renderAdminStats();
+                        renderAdminDirectory();
+                    }
                     if (showNotice) {
                         showToast(`Google Sheet မှ သွေးလှူရှင် ${donors.length} ဦး ဆွဲယူပြီးပါပြီ။`);
                     }
-                } else if (showNotice) {
-                    showToast("Google Sheet Sync ပြီးပါပြီ။");
+                    return json.donors.length;
                 }
             } catch (err) {
-                console.warn("Google Sheet sync error:", err);
+                console.warn("Google Sheet donor sync error:", err);
                 if (showNotice) {
+                    showToast("Google Sheet မှ ဆွဲယူရန် ခေတ္တမရပါ။");
+                }
+            }
+            return -1;
+        }
+
+        async function syncRequestsFromGoogleSheet(showNotice = false) {
+            const url = (integrationConfig.gsheetUrl || '').trim();
+            if (!url || !url.includes('script.google.com')) return -1;
+            try {
+                const separator = url.includes('?') ? '&' : '?';
+                const res = await fetch(`${url}${separator}action=getRequests`);
+                const json = await res.json();
+                if (json && json.ok && Array.isArray(json.requests)) {
+                    const activeFromSheet = json.requests
+                        .map((item, idx) => normalizeSheetRequest(item, idx))
+                        .filter(r => r.patient && r.status.toLowerCase() !== 'fulfilled');
+                    emergencyRequests = activeFromSheet;
+                    saveState();
+                    updateAdminRequestBadge();
+                    renderAdminRequests();
+                    if (showNotice) {
+                        showToast(`Google Sheet မှ အရေးပေါ်တောင်းခံချက် ${emergencyRequests.length} ခု ဆွဲယူပြီးပါပြီ။`);
+                    }
+                    return emergencyRequests.length;
+                }
+            } catch (err) {
+                console.warn("Google Sheet request sync error:", err);
+            }
+            return -1;
+        }
+
+        async function syncAllFromGoogleSheet(showNotice = false) {
+            const dCount = await syncDonorsFromGoogleSheet(false);
+            const rCount = await syncRequestsFromGoogleSheet(false);
+            if (showNotice) {
+                if (dCount >= 0 || rCount >= 0) {
+                    showToast(`Sheet Sync ပြီးပါပြီ (သွေးလှူရှင် ${donors.length} ဦး • အရေးပေါ် ${emergencyRequests.length} ခု)`);
+                } else {
                     showToast("Google Sheet မှ ဆွဲယူရန် ခေတ္တမရပါ။");
                 }
             }
@@ -2408,6 +2466,8 @@
                 const params = new URLSearchParams(window.location.search);
                 if (params.get('admin') === '1' || window.location.hash.toLowerCase() === '#admin') {
                     openAdminModal('DIRECTORY');
+                } else {
+                    syncRequestsFromGoogleSheet(false);
                 }
             } catch (err) {
                 console.error("App initialization error:", err);
