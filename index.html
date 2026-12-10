@@ -282,9 +282,16 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">ဆေးရုံ / ဆေးခန်း အမည် <span class="text-crimson-600">*</span></label>
-                            <input type="text" id="em-hospital" required value="သင်္ဃန်းကျွန်းစံပြဆေးရုံကြီး" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-crimson-600 focus:outline-none">
-                        </div>
+    <label for="em-hospital" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">ဆေးရုံ / ဆေးခန်း အမည် <span class="text-crimson-600">*</span></label>
+    <input type="text" id="em-hospital" list="hospital-list" required value="သင်္ဃန်းကျွန်းစံပြဆေးရုံ (Thingangyun San Pya General Hospital)" placeholder="ဆေးရုံအမည် ရွေးချယ်ပါ သို့မဟုတ် ရိုက်ထည့်ပါ" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-crimson-600 focus:outline-none">
+    <datalist id="hospital-list">
+        <option value="သင်္ဃန်းကျွန်းစံပြဆေးရုံ (Thingangyun San Pya General Hospital)">
+        <option value="အမျိုးသားသွေးဌာန (National Blood Centre / National Blood Bank)">
+        <option value="ရန်ကုန်ပြည်သူ့ဆေးရုံကြီး (Yangon General Hospital - YGH)">
+        <option value="ရန်ကုန်ဗဟိုအမျိုးသမီးဆေးရုံ (Central Women's Hospital)">
+        <option value="ရန်ကုန်ကလေးဆေးရုံကြီး (Yangon Children's Hospital)">
+    </datalist>
+</div>
                         <div>
                             <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">ရပ်ကွက် / တည်နေရာ အချက်အလက်</label>
                             <select id="em-ward" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-crimson-600 focus:outline-none">
