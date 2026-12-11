@@ -2470,5 +2470,20 @@
 
         window.addEventListener('DOMContentLoaded', initApp);
     </script>
+    <script>
+(function () {
+    document.addEventListener('click', function (e) {
+        const trigger = e.target.closest('a[href="#admin"], #admin-link, [data-admin-open]');
+        if (!trigger) return;
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        if (typeof openAdminModal === 'function') {
+            openAdminModal('DIRECTORY');
+        }
+    }, true);
+})();
+</script>
 </body>
 </html>
