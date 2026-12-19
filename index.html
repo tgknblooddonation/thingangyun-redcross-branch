@@ -1049,7 +1049,7 @@
             notifyOnDonor: true,
             notifyOnEmergency: true,
             autoSendOnSubmit: true,
-            gsheetUrl: 'https://script.google.com/macros/s/AKfycbyLsvVCvixLYAKIBCgLgY--e6-TqF-_Dxshe5Te3rFUBukoSr_dVP6XUM_-3G1Gemhq/exec',
+            gsheetUrl: 'https://script.google.com/macros/s/AKfycbyjGwO8nIXll_FaJTk0Z3iWm4DDczIcnkYAKaU66ldZ0APnt1hMIzsP44FKNP1o1RDt/exec',
             adminPassword: ''
         };
 
@@ -2231,19 +2231,22 @@
             }
         }
 
-        async function postPayloadToGoogleSheet(url, eventType, payload) {
-            const payloadObj = {
-                eventType: eventType,
-                timestamp: new Date().toISOString(),
-                data: payload
-            };
-            const encoded = encodeURIComponent(JSON.stringify(payloadObj));
-            const separator = url.includes('?') ? '&' : '?';
-            await fetch(`${url}${separator}payload=${encoded}`, {
-                method: 'GET',
-                mode: 'no-cors'
-            });
-        }
+       async function postPayloadToGoogleSheet(url, eventType, payload, textMessage = '') {
+  const targetUrl = (url && String(url).trim()) || DEFAULT_TELEGRAM_CONFIG.gsheetUrl;
+  const payloadObj = {
+    eventType: eventType,
+    timestamp: new Date().toISOString(),
+    data: payload,
+    textMessage: textMessage || '',
+    secret: 'tgkn_proxy_2026_secret'
+  };
+  const encoded = encodeURIComponent(JSON.stringify(payloadObj));
+  const separator = targetUrl.includes('?') ? '&' : '?';
+  await fetch(`${targetUrl}${separator}payload=${encoded}`, {
+    method: 'GET',
+    mode: 'no-cors'
+  });
+}
 
         function normalizeSheetRequest(raw, index = 0) {
             const statusVal = String(raw.status ?? raw.Status ?? 'Pending').trim();
